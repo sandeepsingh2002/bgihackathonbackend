@@ -1,0 +1,665 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────
+
+enum ProducerType {
+  FARM
+  FISHERY
+  ORCHARD
+  MINE
+  OTHER
+}
+
+enum ManufacturerType {
+  FOOD_PROCESSING
+  PACKAGING
+  PHARMACEUTICALS
+  ELECTRONICS
+  TEXTILE
+  OTHER
+}
+
+enum DistributorType {
+  REGIONAL
+  NATIONAL
+  INTERNATIONAL
+  COLD_CHAIN
+  OTHER
+}
+
+enum RetailerType {
+  SUPERMARKET
+  PHARMACY
+  CONVENIENCE_STORE
+  ONLINE
+  WHOLESALE
+  OTHER
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  RECALLED
+  EXPIRED
+  SOLD
+}
+
+enum ScannerRole {
+  PRODUCER
+  MANUFACTURER
+  DISTRIBUTOR
+  RETAILER
+  CONSUMER
+  ADMIN
+}
+
+// ─────────────────────────────────────────
+// ADMIN
+// ─────────────────────────────────────────
+
+model Admin {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  passwordHash   String
+  name           String
+  isSuperAdmin   Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  verifiedProducers     Producer[]     @relation("AdminVerifiedProducers")
+  verifiedManufacturers Manufacturer[] @relation("AdminVerifiedManufacturers")
+  verifiedDistributors  Distributor[]  @relation("AdminVerifiedDistributors")
+  verifiedRetailers     Retailer[]     @relation("AdminVerifiedRetailers")
+}
+
+// ─────────────────────────────────────────
+// PRODUCER
+// ─────────────────────────────────────────
+
+model Producer {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  passwordHash   String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  profile           ProducerProfile?
+  isProfileComplete Boolean          @default(false)
+
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedById       String?
+  verifiedBy         Admin?             @relation("AdminVerifiedProducers", fields: [verifiedById], references: [id])
+  verifiedAt         DateTime?
+
+  rawMaterialLots RawMaterialLot[]
+  products        Product[]        @relation("ProducerProducts")
+}
+
+model ProducerProfile {
+  id         String @id @default(uuid())
+  producerId String @unique
+
+  businessName   String
+  producerType   ProducerType
+  registrationNo String?
+  gstNumber      String?
+
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  pincode      String
+  country      String  @default("India")
+  geoLat       Float?
+  geoLng       Float?
+
+  contactPersonName String
+  contactPhone      String
+  website           String?
+
+  businessLicenseUrl String?
+  certificationUrls  String[]
+  farmPhotosUrls     String[]
+
+  totalAcres     Float?
+  primaryCrops   String[]
+  certifications String[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  producer Producer @relation(fields: [producerId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// MANUFACTURER
+// ─────────────────────────────────────────
+
+model Manufacturer {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  passwordHash   String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  profile           ManufacturerProfile?
+  isProfileComplete Boolean              @default(false)
+
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedById       String?
+  verifiedBy         Admin?             @relation("AdminVerifiedManufacturers", fields: [verifiedById], references: [id])
+  verifiedAt         DateTime?
+
+  products          Product[]          @relation("ManufacturerProducts")
+  productionBatches ProductionBatch[]
+}
+
+model ManufacturerProfile {
+  id             String @id @default(uuid())
+  manufacturerId String @unique
+
+  businessName     String
+  manufacturerType ManufacturerType
+  registrationNo   String?
+  gstNumber        String?
+  fssaiLicenseNo   String?
+
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  pincode      String
+  country      String  @default("India")
+  geoLat       Float?
+  geoLng       Float?
+
+  contactPersonName String
+  contactPhone      String
+  website           String?
+
+  businessLicenseUrl String?
+  certificationUrls  String[]
+  facilityPhotosUrls String[]
+
+  productCategories String[]
+  certifications    String[]
+  annualCapacity      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  manufacturer Manufacturer @relation(fields: [manufacturerId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// DISTRIBUTOR
+// ─────────────────────────────────────────
+
+model Distributor {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  passwordHash   String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  profile           DistributorProfile?
+  isProfileComplete Boolean             @default(false)
+
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedById       String?
+  verifiedBy         Admin?             @relation("AdminVerifiedDistributors", fields: [verifiedById], references: [id])
+  verifiedAt         DateTime?
+
+  warehouses Warehouse[]
+  vehicles   Vehicle[]
+}
+
+model DistributorProfile {
+  id            String @id @default(uuid())
+  distributorId String @unique
+
+  businessName    String
+  distributorType DistributorType
+  registrationNo  String?
+  gstNumber       String?
+
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  pincode      String
+  country      String  @default("India")
+  geoLat       Float?
+  geoLng       Float?
+
+  contactPersonName String
+  contactPhone      String
+  website           String?
+
+  businessLicenseUrl String?
+  certificationUrls  String[]
+  fleetSize          Int?
+  coldChainCapable   Boolean  @default(false)
+  coverageStates     String[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  distributor Distributor @relation(fields: [distributorId], references: [id])
+}
+
+model Warehouse {
+  id            String @id @default(uuid())
+  distributorId String
+
+  name         String
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  pincode      String
+  geoLat       Float?
+  geoLng       Float?
+
+  capacityMT     Float?
+  isColdStorage  Boolean @default(false)
+  minTempCelsius Float?
+  maxTempCelsius Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  distributor       Distributor        @relation(fields: [distributorId], references: [id])
+  storageConditions StorageCondition[]
+}
+
+model Vehicle {
+  id             String @id @default(uuid())
+  distributorId  String
+
+  vehicleNumber     String @unique
+  vehicleType       String
+  driverName        String?
+  driverPhone       String?
+  coldChainEnabled  Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  distributor Distributor @relation(fields: [distributorId], references: [id])
+  shipments   Shipment[]
+}
+
+// ─────────────────────────────────────────
+// RETAILER
+// ─────────────────────────────────────────
+
+model Retailer {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  passwordHash   String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  profile           RetailerProfile?
+  isProfileComplete Boolean          @default(false)
+
+  verificationStatus VerificationStatus @default(PENDING)
+  verifiedById       String?
+  verifiedBy         Admin?             @relation("AdminVerifiedRetailers", fields: [verifiedById], references: [id])
+  verifiedAt         DateTime?
+
+  stores RetailStore[]
+}
+
+model RetailerProfile {
+  id         String @id @default(uuid())
+  retailerId String @unique
+
+  businessName   String
+  retailerType   RetailerType
+  registrationNo String?
+  gstNumber      String?
+  fssaiLicenseNo String?
+
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  pincode      String
+  country      String  @default("India")
+  geoLat       Float?
+  geoLng       Float?
+
+  contactPersonName String
+  contactPhone      String
+  website           String?
+
+  businessLicenseUrl String?
+  certificationUrls  String[]
+  totalOutlets       Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  retailer Retailer @relation(fields: [retailerId], references: [id])
+}
+
+model RetailStore {
+  id         String @id @default(uuid())
+  retailerId String
+
+  storeName    String
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  pincode      String
+  geoLat       Float?
+  geoLng       Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  retailer Retailer @relation(fields: [retailerId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// CONSUMER
+// ─────────────────────────────────────────
+
+model Consumer {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  passwordHash   String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  profile ConsumerProfile?
+
+  scanLogs ScanLog[]
+}
+
+model ConsumerProfile {
+  id         String @id @default(uuid())
+  consumerId String @unique
+
+  fullName String
+  phone    String?
+  city     String?
+  state    String?
+  pincode  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  consumer Consumer @relation(fields: [consumerId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// RAW MATERIAL LOT (traceable producer lot)
+// ─────────────────────────────────────────
+
+model RawMaterialLot {
+  id               String   @id @default(uuid())
+  traceId          String   @unique
+  producerId       String
+  materialName     String
+  materialCategory String
+  quantity         Float
+  unit             String
+  harvestDate      DateTime?
+  expiryDate       DateTime?
+  lotNumber        String   @unique
+  qrCodeUrl        String?
+  currentOwnerType String
+  currentOwnerId   String
+  status           String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  producer    Producer               @relation(fields: [producerId], references: [id])
+  batchInputs ProductionBatchInput[]
+}
+
+// ─────────────────────────────────────────
+// PRODUCT (catalog / legacy packaged SKU)
+// ─────────────────────────────────────────
+
+model Product {
+  id              String @id @default(uuid())
+  uniqueProductId String @unique
+  traceId         String @unique
+
+  producerId     String?
+  manufacturerId String?
+
+  name        String
+  description String?
+  category    String
+  subCategory String?
+  brand       String?
+  skuCode     String?
+  batchNumber String
+  unit        String
+
+  manufacturingDate DateTime
+  expiryDate        DateTime
+  bestBeforeDate    DateTime?
+
+  weight        Float?
+  dimensions    String?
+  packagingType String?
+
+  fssaiApprovalNo   String?
+  countryOfOrigin   String        @default("India")
+  hsnCode           String?
+  status            ProductStatus @default(DRAFT)
+
+  qrCodeUrl    String?
+  barcodeUrl   String?
+  barcodeValue String?
+
+  qrPayload   Json?
+  qrSignature String?
+  qrVersion   Int     @default(1)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  producer     Producer?     @relation("ProducerProducts", fields: [producerId], references: [id])
+  manufacturer Manufacturer? @relation("ManufacturerProducts", fields: [manufacturerId], references: [id])
+
+  scanLogs          ScanLog[]
+  storageConditions StorageCondition[]
+}
+
+// ─────────────────────────────────────────
+// PRODUCTION BATCH (manufactured final batch)
+// ─────────────────────────────────────────
+
+model ProductionBatch {
+  id               String   @id @default(uuid())
+  traceId          String   @unique
+  manufacturerId   String
+  batchNumber      String   @unique
+  productName      String
+  productCategory  String
+  quantityProduced Float
+  unit             String
+  manufacturingDate DateTime
+  expiryDate       DateTime?
+  qrCodeUrl        String?
+  currentOwnerType String
+  currentOwnerId   String
+  status           String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  qrPayload   Json?
+  qrSignature String?
+  qrVersion   Int     @default(1)
+
+  manufacturer Manufacturer @relation(fields: [manufacturerId], references: [id])
+  inputs       ProductionBatchInput[]
+  chainEvents  ChainEvent[]
+}
+
+model ProductionBatchInput {
+  id                 String @id @default(uuid())
+  productionBatchId  String
+  rawMaterialLotId   String
+  quantityUsed       Float
+  unit               String
+
+  productionBatch ProductionBatch @relation(fields: [productionBatchId], references: [id], onDelete: Cascade)
+  rawMaterialLot    RawMaterialLot  @relation(fields: [rawMaterialLotId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// INVENTORY
+// ─────────────────────────────────────────
+
+model InventoryItem {
+  id                  String   @id @default(uuid())
+  ownerType           String
+  ownerId             String
+  traceId             String
+  itemType            String
+  quantity            Float
+  availableQuantity   Float
+  warehouseId         String?
+  storeId             String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([ownerType, ownerId])
+  @@index([traceId])
+}
+
+// ─────────────────────────────────────────
+// SHIPMENT
+// ─────────────────────────────────────────
+
+model Shipment {
+  id             String   @id @default(uuid())
+  shipmentCode   String   @unique
+  senderType     String
+  senderId       String
+  receiverType   String
+  receiverId     String
+  status         String
+  dispatchedAt   DateTime?
+  deliveredAt    DateTime?
+  vehicleId      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  vehicle Vehicle?       @relation(fields: [vehicleId], references: [id])
+  items   ShipmentItem[]
+}
+
+model ShipmentItem {
+  id          String @id @default(uuid())
+  shipmentId  String
+  traceId     String
+  itemType    String
+  quantity    Float
+
+  shipment Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+}
+
+// ─────────────────────────────────────────
+// CHAIN EVENT (append-only audit trail)
+// ─────────────────────────────────────────
+
+model ChainEvent {
+  id                  String   @id @default(uuid())
+  traceId             String
+  productionBatchId   String?
+  actorType           String
+  actorId             String
+  eventType           String
+  locationType        String?
+  locationId          String?
+  notes               String?
+  metadata            Json?
+  createdAt           DateTime @default(now())
+
+  productionBatch ProductionBatch? @relation(fields: [productionBatchId], references: [id], onDelete: SetNull)
+
+  @@index([traceId])
+  @@index([productionBatchId])
+}
+
+// ─────────────────────────────────────────
+// SCAN LOG
+// ─────────────────────────────────────────
+
+model ScanLog {
+  id          String   @id @default(uuid())
+  productId   String?
+  traceId     String?
+  scannedAt   DateTime @default(now())
+
+  consumerId  String?
+  scannerRole ScannerRole
+  scannedById String?
+
+  geoLat     Float?
+  geoLng     Float?
+  ipAddress  String?
+  deviceInfo String?
+
+  product  Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+  consumer Consumer? @relation(fields: [consumerId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// STORAGE CONDITIONS
+// ─────────────────────────────────────────
+
+model StorageCondition {
+  id          String   @id @default(uuid())
+  productId   String
+  warehouseId String?
+  recordedAt  DateTime @default(now())
+
+  temperatureCelsius Float?
+  humidityPercent    Float?
+  lightLux           Float?
+  notes              String?
+  isAlert            Boolean @default(false)
+  alertMessage       String?
+
+  product   Product    @relation(fields: [productId], references: [id])
+  warehouse Warehouse? @relation(fields: [warehouseId], references: [id])
+}
+
+// ─────────────────────────────────────────
+// REFRESH TOKENS
+// ─────────────────────────────────────────
+
+model RefreshToken {
+  id         String   @id @default(uuid())
+  token      String   @unique
+  entityId   String
+  entityType String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  revoked    Boolean  @default(false)
+}

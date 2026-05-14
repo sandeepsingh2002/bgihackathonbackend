@@ -1,0 +1,357 @@
+====================================================================
+SMART TRACEABILITY SYSTEM - TESTING GUIDE
+====================================================================
+
+OVERVIEW
+--------
+Comprehensive test suite with 116+ test cases covering:
+- Unit tests for utilities and business logic
+- Integration tests for all API endpoints
+- Authentication and authorization testing
+- Error handling and edge cases
+
+TECH STACK
+----------
+- Testing Framework: Jest
+- HTTP Testing: Supertest
+- TypeScript Support: ts-jest
+- Coverage Reports: lcov, html, text
+
+TEST STRUCTURE
+--------------
+tests/
+├── unit/
+│   └── utils.test.ts          (Unit tests for utilities)
+├── integration/
+│   ├── auth.test.ts           (Authentication flows - 21 tests)
+│   ├── producer.test.ts       (Producer operations - 20 tests)
+│   ├── manufacturer.test.ts   (Manufacturer operations - 17 tests)
+│   ├── admin.test.ts          (Admin operations - 20 tests)
+│   ├── scan.test.ts           (Product scanning - 18 tests)
+│   └── batchEvent.test.ts     (Batch events - 20 tests)
+└── helpers/
+    └── testHelpers.ts         (Shared test utilities)
+
+RUNNING TESTS
+-------------
+
+1. Run All Tests with Coverage:
+   npm test
+
+2. Run Only Integration Tests:
+   npm run test:integration
+
+3. Run Only Unit Tests:
+   npm run test:unit
+
+4. Run Tests in Watch Mode:
+   npm run test:watch
+
+5. Run Specific Test File:
+   npm test -- auth.test.ts
+
+6. Run Tests Matching Pattern:
+   npm test -- --testNamePattern="should create product"
+
+7. Run with Verbose Output:
+   npm test -- --verbose
+
+BEFORE RUNNING TESTS
+--------------------
+1. Ensure PostgreSQL is running
+2. Setup test database:
+   createdb traceability_test
+
+3. Update .env for testing (optional):
+   DATABASE_URL=postgresql://user:pass@localhost:5432/traceability_test
+
+4. Generate Prisma Client:
+   npm run prisma:generate
+
+5. Run Migrations:
+   npm run prisma:migrate
+
+TEST COVERAGE
+-------------
+The test suite covers:
+
+✓ Authentication (21 tests)
+  - Producer registration & login
+  - Manufacturer registration & login
+  - Distributor registration & login
+  - Retailer registration & login
+  - Consumer registration & login
+  - Admin login
+  - Token refresh & rotation
+  - Password change & token revocation
+  - Invalid credentials handling
+  - Duplicate email prevention
+
+✓ Producer Operations (20 tests)
+  - Account management
+  - Profile creation, retrieval, updates
+  - Raw materials CRUD
+  - Product creation & listing
+  - Authorization enforcement
+  - Verification status checks
+
+✓ Manufacturer Operations (17 tests)
+  - Account & profile management
+  - Product creation with QR codes
+  - Product CRUD operations
+  - Status updates (DRAFT → ACTIVE → RECALLED)
+  - QR code retrieval
+  - Product timeline with events
+  - Raw material linking
+  - Authorization checks
+
+✓ Admin Operations (20 tests)
+  - Admin account access
+  - Entity listing (Producers/Manufacturers/Distributors/Retailers)
+  - Entity verification workflow (PENDING → VERIFIED/REJECTED)
+  - Product management & recall
+  - Scan logs monitoring
+  - Batch events monitoring
+  - Dashboard statistics
+  - Non-admin access prevention
+
+✓ Product Scanning (18 tests)
+  - Public product scanning (no auth required)
+  - Authenticated scanning with enhanced data
+  - Product information display
+  - Manufacturer & producer details
+  - Batch event timeline
+  - Recalled product warnings
+  - Scan logging with/without auth
+  - Location tracking
+  - Device info tracking
+  - Scan analytics
+
+✓ Batch Events (20 tests)
+  - Event creation for all event types
+  - Multi-entity event creation
+  - Storage condition tracking
+  - Timeline retrieval
+  - Event ordering
+  - Authorization enforcement
+
+✓ Utility Functions (Unit Tests)
+  - Password hashing & comparison
+  - JWT token signing & verification
+  - Unique product ID generation
+  - Pagination calculations
+  - QR code generation
+
+COVERAGE REPORTS
+----------------
+After running tests with coverage:
+
+1. View in Terminal:
+   Coverage summary is displayed automatically
+
+2. View HTML Report:
+   open coverage/lcov-report/index.html
+
+3. Coverage Targets:
+   - Statements: > 80%
+   - Branches: > 75%
+   - Functions: > 80%
+   - Lines: > 80%
+
+TEST HELPERS
+------------
+Located in tests/helpers/testHelpers.ts:
+
+- cleanupDatabase() - Clean all test data
+- createTestAdmin() - Create admin user
+- createTestProducer() - Create verified producer with profile
+- createTestManufacturer() - Create verified manufacturer with profile
+- createTestConsumer() - Create consumer
+- createTestProduct() - Create test product
+- generateTestAccessToken() - Generate JWT for testing
+- generateTestRefreshToken() - Generate refresh token
+- mockProducerData() - Generate mock producer data
+- mockManufacturerData() - Generate mock manufacturer data
+- mockProductData() - Generate mock product data
+
+WRITING NEW TESTS
+-----------------
+
+1. Create Test File:
+   tests/integration/myfeature.test.ts
+
+2. Basic Structure:
+   ```typescript
+   import request from 'supertest';
+   import app from '../../src/app';
+   import { cleanupDatabase, createTestProducer } from '../helpers/testHelpers';
+
+   describe('My Feature', () => {
+     beforeAll(async () => {
+       await cleanupDatabase();
+     });
+
+     afterAll(async () => {
+       await cleanupDatabase();
+     });
+
+     it('should do something', async () => {
+       const response = await request(app)
+         .get('/api/v1/endpoint')
+         .expect(200);
+
+       expect(response.body).toHaveProperty('data');
+     });
+   });
+   ```
+
+3. Testing Authenticated Endpoints:
+   ```typescript
+   it('should access protected endpoint', async () => {
+     const producer = await createTestProducer();
+     const token = generateTestAccessToken(producer.id, 'PRODUCER');
+
+     const response = await request(app)
+       .get('/api/v1/producers/me')
+       .set('Authorization', `Bearer ${token}`)
+       .expect(200);
+   });
+   ```
+
+DEBUGGING TESTS
+---------------
+
+1. Run Single Test in Debug Mode:
+   node --inspect-brk node_modules/.bin/jest --runInBand auth.test.ts
+
+2. Add Debug Statements:
+   console.log('Debug info:', response.body);
+
+3. Increase Timeout for Slow Tests:
+   jest.setTimeout(10000); // 10 seconds
+
+4. View Full Error Stack:
+   npm test -- --verbose
+
+COMMON ISSUES & SOLUTIONS
+-------------------------
+
+1. Database Connection Errors:
+   - Ensure PostgreSQL is running
+   - Check DATABASE_URL in .env
+   - Verify test database exists
+
+2. Port Already in Use:
+   - Tests run on same port as dev server
+   - Stop dev server before running tests
+   - Or change PORT in test environment
+
+3. Token Expiry Issues:
+   - Tests generate fresh tokens
+   - Check system clock is correct
+   - Verify JWT secrets are set
+
+4. Timeout Errors:
+   - Increase Jest timeout: jest.setTimeout(10000)
+   - Check database performance
+   - Ensure cleanup is not hanging
+
+5. Failed to Connect to Database:
+   - Check Prisma schema is generated
+   - Run: npm run prisma:generate
+   - Verify migrations are applied
+
+CONTINUOUS INTEGRATION
+----------------------
+
+Sample GitHub Actions workflow:
+
+```yaml
+name: Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@v2
+        with:
+          node-version: '18'
+      - run: npm install
+      - run: npm run prisma:generate
+      - run: npm run prisma:migrate
+      - run: npm test
+```
+
+TEST DATA MANAGEMENT
+--------------------
+
+1. Database Cleanup:
+   - Tests clean database before/after execution
+   - Use cleanupDatabase() helper
+
+2. Isolation:
+   - Each test should be independent
+   - Don't rely on data from other tests
+
+3. Realistic Data:
+   - Use mock data generators
+   - Include edge cases
+   - Test with various data types
+
+BEST PRACTICES
+--------------
+
+✓ Write descriptive test names
+✓ Test both success and error cases
+✓ Use beforeAll/afterAll for setup/teardown
+✓ Clean database between test suites
+✓ Mock external dependencies
+✓ Test edge cases and boundary conditions
+✓ Verify response status codes
+✓ Validate response data structures
+✓ Test authorization boundaries
+✓ Keep tests fast and focused
+✓ Maintain high coverage (>80%)
+✓ Update tests when API changes
+
+PERFORMANCE TIPS
+----------------
+
+1. Run tests in parallel (Jest default)
+2. Use database transactions for cleanup
+3. Minimize database queries
+4. Mock slow external services
+5. Cache test data where possible
+6. Use --maxWorkers flag to control parallelism:
+   npm test -- --maxWorkers=4
+
+NEXT STEPS
+----------
+
+1. Maintain test coverage above 80%
+2. Add tests for new features
+3. Update tests when modifying APIs
+4. Run tests before committing code
+5. Set up CI/CD pipeline
+6. Add E2E tests for critical flows
+7. Performance testing for high-load scenarios
+8. Security testing (SQL injection, XSS, etc.)
+
+For more information, see:
+- Jest documentation: https://jestjs.io/
+- Supertest documentation: https://github.com/visionmedia/supertest
+
+====================================================================
+Happy Testing! 🧪
+====================================================================

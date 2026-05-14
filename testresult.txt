@@ -1,0 +1,1965 @@
+ npm run test
+
+> smart-traceability-backend@1.0.0 test
+> jest --coverage
+
+ FAIL  tests/integration/admin.test.ts
+  ● Test suite failed to run
+
+    tests/integration/admin.test.ts:487:11 - error TS2741: Property 'scannerRole' is missing in type '{ productId: string; scannedAt: Date; ipAddress: string; }' but required in type 'ScanLogCreateManyInput'.
+
+    487           {
+                  ~
+    488             productId: product.id,
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ...
+    490             ipAddress: 'Store A',
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    491           },
+        ~~~~~~~~~~~
+
+      node_modules/.prisma/client/index.d.ts:29878:5
+        29878     scannerRole: $Enums.ScannerRole
+                  ~~~~~~~~~~~
+        'scannerRole' is declared here.
+    tests/integration/admin.test.ts:492:11 - error TS2741: Property 'scannerRole' is missing in type '{ productId: string; scannedAt: Date; ipAddress: string; }' but required in type 'ScanLogCreateManyInput'.
+
+    492           {
+                  ~
+    493             productId: product.id,
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ...
+    495             ipAddress: 'Store B',
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    496           },
+        ~~~~~~~~~~~
+
+      node_modules/.prisma/client/index.d.ts:29878:5
+        29878     scannerRole: $Enums.ScannerRole
+                  ~~~~~~~~~~~
+        'scannerRole' is declared here.
+
+ PASS  tests/unit/utils.test.ts (17.766 s)
+  Hash Utilities
+    hashPassword
+      √ should hash a password (1182 ms)
+      √ should generate different hashes for same password (2420 ms)
+    comparePassword
+      √ should return true for correct password (2093 ms)
+      √ should return false for incorrect password (1663 ms)
+  JWT Utilities
+    signAccessToken
+      √ should create a valid JWT token (8 ms)
+    verifyAccessToken
+      √ should verify a valid access token (8 ms)
+      √ should throw error for invalid token (29 ms)
+    signRefreshToken
+      √ should create a valid refresh token (2 ms)
+    verifyRefreshToken
+      √ should verify a valid refresh token (5 ms)
+  Unique ID Utilities
+    generateUniqueProductId
+      √ should generate a unique product ID (3 ms)
+      √ should generate different IDs on multiple calls
+      √ should include current year (1 ms)
+  Pagination Utilities
+    getPagination
+      √ should return correct pagination for page 1 (1 ms)
+      √ should return correct pagination for page 2
+      √ should use default values when not provided (1 ms)
+      √ should limit max items per page to 100
+      √ should enforce minimum page of 1 (1 ms)
+    createPaginatedResponse
+      √ should create correct paginated response (1 ms)
+      √ should correctly calculate hasNext and hasPrev
+      √ should handle last page correctly
+
+::ffff:127.0.0.1 - - [13/May/2026:15:30:16 +0000] "POST /api/v1/events HTTP/1.1" 400 45 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:16 +0000] "POST /api/v1/producers/register HTTP/1.1" 201 210 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:16 +0000] "GET /api/v1/producers/me HTTP/1.1" 200 258 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:17 +0000] "GET /api/v1/manufacturers/me HTTP/1.1" 401 45 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:17 +0000] "GET /api/v1/producers/me HTTP/1.1" 401 45 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:17 +0000] "POST /api/v1/producers/register HTTP/1.1" 201 210 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:17 +0000] "POST /api/v1/producers/register HTTP/1.1" 400 67 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:17 +0000] "POST /api/v1/events HTTP/1.1" 201 802 "-" "-"
+  console.log
+    prisma:error
+    Invalid `prisma.manufacturerProfile.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\src\modules\manufacturer\manufacturer.service.ts:342:54
+
+      339   throw new Error("Profile already exists");
+      340 }
+      341
+    → 342 const profile = await prisma.manufacturerProfile.create(
+    Foreign key constraint violated: `ManufacturerProfile_manufacturerId_fkey (index)`
+
+      at Object.mc (node_modules/@prisma/client/runtime/library.js:21:432)
+
+::ffff:127.0.0.1 - - [13/May/2026:15:30:18 +0000] "POST /api/v1/manufacturers/me/profile HTTP/1.1" 400 412 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:18 +0000] "POST /api/v1/producers/me/profile HTTP/1.1" 201 672 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:18 +0000] "POST /api/v1/events HTTP/1.1" 201 802 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:19 +0000] "POST /api/v1/producers/login HTTP/1.1" 200 650 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:20 +0000] "GET /api/v1/manufacturers/me/profile HTTP/1.1" 200 711 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:20 +0000] "GET /api/v1/producers/me/profile HTTP/1.1" 200 648 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:20 +0000] "POST /api/v1/producers/login HTTP/1.1" 401 47 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:21 +0000] "PATCH /api/v1/producers/me/profile HTTP/1.1" 200 656 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:21 +0000] "POST /api/v1/events HTTP/1.1" 201 821 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:22 +0000] "POST /api/v1/producers/refresh HTTP/1.1" 200 500 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:22 +0000] "POST /api/v1/producers/me/raw-materials HTTP/1.1" 403 134 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:22 +0000] "GET /api/v1/events/5001416d-abb2-4f32-a0a4-f9ea3936404c HTTP/1.1" 404 43 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:23 +0000] "POST /api/v1/producers/logout HTTP/1.1" 200 61 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:23 +0000] "POST /api/v1/scan/TRK-2024-TEST1234/log HTTP/1.1" 400 45 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:23 +0000] "GET /api/v1/events/non-existent-id HTTP/1.1" 404 43 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:24 +0000] "GET /api/v1/manufacturers/me/products/aeb979a1-1080-411c-9f83-8944616695d2 HTTP/1.1" 200 749 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:24 +0000] "POST /api/v1/manufacturers/register HTTP/1.1" 201 765 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:25 +0000] "GET /api/v1/producers/me/raw-materials/6c19006f-8559-429f-926f-eff738043cc6 HTTP/1.1" 404 50 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:25 +0000] "POST /api/v1/manufacturers/register HTTP/1.1" 201 765 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:25 +0000] "POST /api/v1/manufacturers/register HTTP/1.1" 400 52 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:26 +0000] "PATCH /api/v1/producers/me/raw-materials/8130833e-ce89-4ba6-bc72-f014686b4908 HTTP/1.1" 200 359 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:26 +0000] "GET /api/v1/events/product/fc3fdfe6-6c37-40f0-ad91-43e37c4a9241 HTTP/1.1" 404 45 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:27 +0000] "DELETE /api/v1/producers/me/raw-materials/f94a8c01-0cb1-4e5d-905e-26c37cfcb02b HTTP/1.1" 400 50 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:27 +0000] "POST /api/v1/manufacturers/login HTTP/1.1" 200 736 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:28 +0000] "POST /api/v1/producers/me/products HTTP/1.1" 400 446 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:28 +0000] "POST /api/v1/distributors/register HTTP/1.1" 201 213 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:28 +0000] "GET /api/v1/scan/TRK-2024-COMPLETE HTTP/1.1" 200 860 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:28 +0000] "POST /api/v1/producers/me/products HTTP/1.1" 403 134 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:29 +0000] "POST /api/v1/events HTTP/1.1" 201 824 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:29 +0000] "POST /api/v1/distributors/register HTTP/1.1" 201 213 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:29 +0000] "POST /api/v1/distributors/login HTTP/1.1" 200 673 "-" "-"
+ FAIL  tests/integration/manufacturer.test.ts (33.142 s)
+  Manufacturer Integration Tests
+    GET /api/v1/manufacturers/me
+      × should get authenticated manufacturer account (1099 ms)
+      √ should reject unauthenticated request (455 ms)
+    POST /api/v1/manufacturers/me/profile
+      × should create manufacturer profile with valid data (1010 ms)
+      × should reject creating duplicate profile (888 ms)
+    GET /api/v1/manufacturers/me/profile
+      × should get manufacturer profile (1071 ms)
+    PATCH /api/v1/manufacturers/me/profile
+      × should update manufacturer profile (877 ms)
+    POST /api/v1/manufacturers/me/products
+      × should create product with QR code for verified manufacturer (891 ms)
+      × should reject product creation for unverified manufacturer (171 ms)
+      × should create product with raw materials (806 ms)
+    GET /api/v1/manufacturers/me/products
+      × should list all products for manufacturer (937 ms)
+    GET /api/v1/manufacturers/me/products/:id
+      × should get specific product with details (1146 ms)
+      × should reject getting another manufacturer's product (403 ms)
+    PATCH /api/v1/manufacturers/me/products/:id
+      × should update product details (952 ms)
+    PATCH /api/v1/manufacturers/me/products/:id/status
+      × should update product status (1024 ms)
+    DELETE /api/v1/manufacturers/me/products/:id
+      × should delete product (971 ms)
+    GET /api/v1/manufacturers/me/products/:id/qr
+      × should get product QR code (765 ms)
+    GET /api/v1/manufacturers/me/products/:id/timeline
+      × should get product timeline with batch events (213 ms)
+
+  ● Manufacturer Integration Tests › GET /api/v1/manufacturers/me › should get authenticated manufacturer account
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:32:28)
+
+  ● Manufacturer Integration Tests › POST /api/v1/manufacturers/me/profile › should create manufacturer profile with valid data
+
+    expected 201 "Created", got 400 "Bad Request"
+
+      77 |         .set("Authorization", `Bearer ${accessToken}`)
+      78 |         .send(profileData)
+    > 79 |         .expect(201);
+         |          ^
+      80 |
+      81 |       expect(response.body.success).toBe(true);
+      82 |       expect(response.body.data.profile.businessName).toBe(
+
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:79:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ● Manufacturer Integration Tests › POST /api/v1/manufacturers/me/profile › should reject creating duplicate profile
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:91:28)
+
+  ● Manufacturer Integration Tests › GET /api/v1/manufacturers/me/profile › should get manufacturer profile
+
+    expect(received).toHaveProperty(path)
+
+    Matcher error: received value must not be null nor undefined
+
+    Received has value: undefined
+
+      120 |
+      121 |       expect(response.body.success).toBe(true);
+    > 122 |       expect(response.body.data.profile).toHaveProperty("businessName");
+          |                                          ^
+      123 |       expect(response.body.data.profile).toHaveProperty("manufacturerType");
+      124 |     });
+      125 |   });
+
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:122:42)
+
+  ● Manufacturer Integration Tests › PATCH /api/v1/manufacturers/me/profile › should update manufacturer profile
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:129:28)
+
+  ● Manufacturer Integration Tests › POST /api/v1/manufacturers/me/products › should create product with QR code for verified manufacturer
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:157:28)
+
+  ● Manufacturer Integration Tests › POST /api/v1/manufacturers/me/products › should reject product creation for unverified manufacturer
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.product.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:14:24
+
+      11 await prisma.storageCondition.deleteMany();
+      12 await prisma.batchEvent.deleteMany();
+      13 await prisma.productRawMaterial.deleteMany();
+    → 14 await prisma.product.deleteMany(
+    Foreign key constraint violated: `BatchEvent_productId_fkey (index)`
+
+      12 |   await prisma.batchEvent.deleteMany();
+      13 |   await prisma.productRawMaterial.deleteMany();
+    > 14 |   await prisma.product.deleteMany();
+         |   ^
+      15 |   await prisma.rawMaterial.deleteMany();
+      16 |   await prisma.retailStore.deleteMany();
+      17 |   await prisma.warehouse.deleteMany();
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:14:3)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:23:5)
+
+  ● Manufacturer Integration Tests › POST /api/v1/manufacturers/me/products › should create product with raw materials
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:234:28)
+
+  ● Manufacturer Integration Tests › GET /api/v1/manufacturers/me/products › should list all products for manufacturer
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:285:28)
+
+  ● Manufacturer Integration Tests › GET /api/v1/manufacturers/me/products/:id › should get specific product with details
+
+    TypeError: Cannot read properties of undefined (reading 'id')
+
+      355 |
+      356 |       expect(response.body.success).toBe(true);
+    > 357 |       expect(response.body.data.product.id).toBe(product.id);
+          |                                         ^
+      358 |       expect(response.body.data.product.name).toBe("Test Product");
+      359 |     });
+      360 |
+
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:357:41)
+
+  ● Manufacturer Integration Tests › GET /api/v1/manufacturers/me/products/:id › should reject getting another manufacturer's product
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:28:25
+
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+      27 await prisma.manufacturer.deleteMany();
+    → 28 await prisma.producer.deleteMany(
+    Foreign key constraint violated: `RawMaterial_producerId_fkey (index)`
+
+      26 |   await prisma.distributor.deleteMany();
+      27 |   await prisma.manufacturer.deleteMany();
+    > 28 |   await prisma.producer.deleteMany();
+         |   ^
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+      31 |
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:28:3)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:23:5)
+
+  ● Manufacturer Integration Tests › PATCH /api/v1/manufacturers/me/products/:id › should update product details
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:400:28)
+
+  ● Manufacturer Integration Tests › PATCH /api/v1/manufacturers/me/products/:id/status › should update product status
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:439:28)
+
+  ● Manufacturer Integration Tests › DELETE /api/v1/manufacturers/me/products/:id › should delete product
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:474:28)
+
+  ● Manufacturer Integration Tests › GET /api/v1/manufacturers/me/products/:id/qr › should get product QR code
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:511:28)
+
+  ● Manufacturer Integration Tests › GET /api/v1/manufacturers/me/products/:id/timeline › should get product timeline with batch events
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.product.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:14:24
+
+      11 await prisma.storageCondition.deleteMany();
+      12 await prisma.batchEvent.deleteMany();
+      13 await prisma.productRawMaterial.deleteMany();
+    → 14 await prisma.product.deleteMany(
+    Foreign key constraint violated: `BatchEvent_productId_fkey (index)`
+
+      12 |   await prisma.batchEvent.deleteMany();
+      13 |   await prisma.productRawMaterial.deleteMany();
+    > 14 |   await prisma.product.deleteMany();
+         |   ^
+      15 |   await prisma.rawMaterial.deleteMany();
+      16 |   await prisma.retailStore.deleteMany();
+      17 |   await prisma.warehouse.deleteMany();
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:14:3)
+      at Object.<anonymous> (tests/integration/manufacturer.test.ts:23:5)
+
+::ffff:127.0.0.1 - - [13/May/2026:15:30:30 +0000] "POST /api/v1/scan/TRK-2024-TEST1234/log HTTP/1.1" 400 45 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:30 +0000] "GET /api/v1/producers/me/products?status=ACTIVE HTTP/1.1" 200 1429 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:30 +0000] "POST /api/v1/retailers/register HTTP/1.1" 201 210 "-" "-"
+ FAIL  tests/integration/batchEvent.test.ts (34.542 s)
+  Batch Event Integration Tests
+    POST /api/v1/events
+      × should create batch event for verified manufacturer (1458 ms)
+      × should create quality check event (1147 ms)
+      × should create shipped event (1087 ms)
+      × should create received event (1009 ms)
+      × should reject event creation for unverified entity (439 ms)
+      × should reject event creation without authentication (419 ms)
+      × should create event with storage conditions (1101 ms)
+    GET /api/v1/events/:id
+      × should get specific batch event (940 ms)
+      √ should return 404 for non-existent event (974 ms)
+    GET /api/v1/events/product/:productId
+      × should get complete product timeline (916 ms)
+      × should return empty array for product with no events (384 ms)
+      × should include entity information in timeline (1088 ms)
+    Event Types
+      × should create HARVESTED event for producer (1002 ms)
+      × should create PACKAGED event (919 ms)
+      × should create STORED event with storage details (999 ms)
+      × should create DELIVERED event (1004 ms)
+    Multi-Entity Timeline
+      × should create timeline across multiple entities (406 ms)
+
+  ● Batch Event Integration Tests › POST /api/v1/events › should create batch event for verified manufacturer
+
+    expected 201 "Created", got 400 "Bad Request"
+
+      48 |         .set('Authorization', `Bearer ${accessToken}`)
+      49 |         .send(eventData)
+    > 50 |         .expect(201);
+         |          ^
+      51 |
+      52 |       expect(response.body.success).toBe(true);
+      53 |       expect(response.body.data.event.eventType).toBe('PROCESSED');
+
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:50:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ● Batch Event Integration Tests › POST /api/v1/events › should create quality check event
+
+    TypeError: Cannot read properties of undefined (reading 'eventType')
+
+      85 |
+      86 |       expect(response.body.success).toBe(true);
+    > 87 |       expect(response.body.data.event.eventType).toBe('QUALITY_CHECKED');
+         |                                       ^
+      88 |       expect(response.body.data.event.additionalData).toBeDefined();
+      89 |     });
+      90 |
+
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:87:39)
+
+  ● Batch Event Integration Tests › POST /api/v1/events › should create shipped event
+
+    TypeError: Cannot read properties of undefined (reading 'eventType')
+
+      114 |
+      115 |       expect(response.body.success).toBe(true);
+    > 116 |       expect(response.body.data.event.eventType).toBe('DISPATCHED');
+          |                                       ^
+      117 |     });
+      118 |
+      119 |     it('should create received event', async () => {
+
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:116:39)
+
+  ● Batch Event Integration Tests › POST /api/v1/events › should create received event
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:143:28)
+
+  ● Batch Event Integration Tests › POST /api/v1/events › should reject event creation for unverified entity
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturerProfile.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\integration\batchEvent.test.ts:176:40
+
+      173   },
+      174 });
+      175
+    → 176 await prisma.manufacturerProfile.create(
+    Foreign key constraint violated: `ManufacturerProfile_manufacturerId_fkey (index)`
+
+      174 |       });
+      175 |
+    > 176 |       await prisma.manufacturerProfile.create({
+          |       ^
+      177 |         data: {
+      178 |           manufacturerId: manufacturer.id,
+      179 |           businessName: 'Test Manufacturing',
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:176:7)
+
+  ● Batch Event Integration Tests › POST /api/v1/events › should reject event creation without authentication
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:27:29
+
+      24 await prisma.consumer.deleteMany();
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+    → 27 await prisma.manufacturer.deleteMany(
+    Foreign key constraint violated: `ManufacturerProfile_manufacturerId_fkey (index)`
+
+      25 |   await prisma.retailer.deleteMany();
+      26 |   await prisma.distributor.deleteMany();
+    > 27 |   await prisma.manufacturer.deleteMany();
+         |   ^
+      28 |   await prisma.producer.deleteMany();
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:27:3)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:23:5)
+
+  ● Batch Event Integration Tests › POST /api/v1/events › should create event with storage conditions
+
+    TypeError: Cannot read properties of undefined (reading 'temperature')
+
+      261 |
+      262 |       expect(response.body.success).toBe(true);
+    > 263 |       expect(response.body.data.event.temperature).toBe(5);
+          |                                       ^
+      264 |       expect(response.body.data.event.humidity).toBe(45);
+      265 |     });
+      266 |   });
+
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:263:39)
+
+  ● Batch Event Integration Tests › GET /api/v1/events/:id › should get specific batch event
+
+    expected 200 "OK", got 404 "Not Found"
+
+      291 |         .get(`/api/v1/events/${event.id}`)
+      292 |         .set('Authorization', `Bearer ${accessToken}`)
+    > 293 |         .expect(200);
+          |          ^
+      294 |
+      295 |       expect(response.body.success).toBe(true);
+      296 |       expect(response.body.data.event.id).toBe(event.id);
+
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:293:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ● Batch Event Integration Tests › GET /api/v1/events/product/:productId › should get complete product timeline
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:315:28)
+
+  ● Batch Event Integration Tests › GET /api/v1/events/product/:productId › should return empty array for product with no events
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:28:25
+
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+      27 await prisma.manufacturer.deleteMany();
+    → 28 await prisma.producer.deleteMany(
+    Foreign key constraint violated: `RawMaterial_producerId_fkey (index)`
+
+      26 |   await prisma.distributor.deleteMany();
+      27 |   await prisma.manufacturer.deleteMany();
+    > 28 |   await prisma.producer.deleteMany();
+         |   ^
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+      31 |
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:28:3)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:23:5)
+
+  ● Batch Event Integration Tests › GET /api/v1/events/product/:productId › should include entity information in timeline
+
+    expected 200 "OK", got 404 "Not Found"
+
+      405 |         .get(`/api/v1/events/product/${product.id}`)
+      406 |         .set('Authorization', `Bearer ${accessToken}`)
+    > 407 |         .expect(200);
+          |          ^
+      408 |
+      409 |       expect(response.body.success).toBe(true);
+      410 |       expect(response.body.data.events[0].entityType).toBe('MANUFACTURER');
+
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:407:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ● Batch Event Integration Tests › Event Types › should create HARVESTED event for producer
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:48:42
+
+      45 // Create test producer
+      46 export const createTestProducer = async () => {
+      47   const passwordHash = await hashPassword('TestProducer123!');
+    → 48   const producer = await prisma.producer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      46 | export const createTestProducer = async () => {
+      47 |   const passwordHash = await hashPassword('TestProducer123!');
+    > 48 |   const producer = await prisma.producer.create({
+         |                    ^
+      49 |     data: {
+      50 |       email: 'test.producer@example.com',
+      51 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestProducer (tests/helpers/testHelpers.ts:48:20)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:421:24)
+
+  ● Batch Event Integration Tests › Event Types › should create PACKAGED event
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:455:28)
+
+  ● Batch Event Integration Tests › Event Types › should create STORED event with storage details
+
+    TypeError: Cannot read properties of undefined (reading 'eventType')
+
+      497 |
+      498 |       expect(response.body.success).toBe(true);
+    > 499 |       expect(response.body.data.event.eventType).toBe('RECEIVED_AT_WAREHOUSE');
+          |                                       ^
+      500 |       expect(response.body.data.event.temperature).toBe(15);
+      501 |     });
+      502 |
+
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:499:39)
+
+  ● Batch Event Integration Tests › Event Types › should create DELIVERED event
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:527:28)
+
+  ● Batch Event Integration Tests › Multi-Entity Timeline › should create timeline across multiple entities
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:28:25
+
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+      27 await prisma.manufacturer.deleteMany();
+    → 28 await prisma.producer.deleteMany(
+    Foreign key constraint violated: `ProducerProfile_producerId_fkey (index)`
+
+      26 |   await prisma.distributor.deleteMany();
+      27 |   await prisma.manufacturer.deleteMany();
+    > 28 |   await prisma.producer.deleteMany();
+         |   ^
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+      31 |
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:28:3)
+      at Object.<anonymous> (tests/integration/batchEvent.test.ts:23:5)
+
+ FAIL  tests/integration/scan.test.ts (34.659 s)
+  Scan Integration Tests
+    GET /api/v1/scan/:uniqueProductId
+      × should scan product without authentication (1101 ms)
+      × should scan product with authentication (840 ms)
+      × should return product with manufacturer details (977 ms)
+      × should return product with batch events timeline (430 ms)
+      × should return 404 for non-existent product (206 ms)
+      × should return recalled product with warning (972 ms)
+      × should return product with raw materials (1232 ms)
+    POST /api/v1/scan/:uniqueProductId/log
+      × should log scan without authentication (889 ms)
+      × should log scan with authentication and consumer ID (422 ms)
+      × should log scan with coordinates (1232 ms)
+      × should log scan with device info (1000 ms)
+      × should return 404 for non-existent product scan log (417 ms)
+      × should create multiple scan logs for same product (980 ms)
+      × should track scan timestamps correctly (952 ms)
+    Product Information Display
+      √ should return complete product information (1490 ms)
+      × should return product with producer information if available (385 ms)
+    Scan Analytics
+      × should track scan count for product (202 ms)
+      × should track unique consumer scans (1513 ms)
+
+  ● Scan Integration Tests › GET /api/v1/scan/:uniqueProductId › should scan product without authentication
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/scan.test.ts:33:28)
+
+  ● Scan Integration Tests › GET /api/v1/scan/:uniqueProductId › should scan product with authentication
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturerProfile.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:86:36
+
+      83   },
+      84 });
+      85
+    → 86 await prisma.manufacturerProfile.create(
+    Foreign key constraint violated: `ManufacturerProfile_manufacturerId_fkey (index)`
+
+      84 |   });
+      85 |
+    > 86 |   await prisma.manufacturerProfile.create({
+         |   ^
+      87 |     data: {
+      88 |       manufacturerId: manufacturer.id,
+      89 |       businessName: 'Test Manufacturing',
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:86:3)
+      at Object.<anonymous> (tests/integration/scan.test.ts:48:28)
+
+  ● Scan Integration Tests › GET /api/v1/scan/:uniqueProductId › should return product with manufacturer details
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturerProfile.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:86:36
+
+      83   },
+      84 });
+      85
+    → 86 await prisma.manufacturerProfile.create(
+    Foreign key constraint violated: `ManufacturerProfile_manufacturerId_fkey (index)`
+
+      84 |   });
+      85 |
+    > 86 |   await prisma.manufacturerProfile.create({
+         |   ^
+      87 |     data: {
+      88 |       manufacturerId: manufacturer.id,
+      89 |       businessName: 'Test Manufacturing',
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:86:3)
+      at Object.<anonymous> (tests/integration/scan.test.ts:63:28)
+
+  ● Scan Integration Tests › GET /api/v1/scan/:uniqueProductId › should return product with batch events timeline
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:27:29
+
+      24 await prisma.consumer.deleteMany();
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+    → 27 await prisma.manufacturer.deleteMany(
+    Foreign key constraint violated: `ManufacturerProfile_manufacturerId_fkey (index)`
+
+      25 |   await prisma.retailer.deleteMany();
+      26 |   await prisma.distributor.deleteMany();
+    > 27 |   await prisma.manufacturer.deleteMany();
+         |   ^
+      28 |   await prisma.producer.deleteMany();
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:27:3)
+      at Object.<anonymous> (tests/integration/scan.test.ts:24:5)
+
+  ● Scan Integration Tests › GET /api/v1/scan/:uniqueProductId › should return 404 for non-existent product
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.product.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:14:24
+
+      11 await prisma.storageCondition.deleteMany();
+      12 await prisma.batchEvent.deleteMany();
+      13 await prisma.productRawMaterial.deleteMany();
+    → 14 await prisma.product.deleteMany(
+    Foreign key constraint violated: `BatchEvent_productId_fkey (index)`
+
+      12 |   await prisma.batchEvent.deleteMany();
+      13 |   await prisma.productRawMaterial.deleteMany();
+    > 14 |   await prisma.product.deleteMany();
+         |   ^
+      15 |   await prisma.rawMaterial.deleteMany();
+      16 |   await prisma.retailStore.deleteMany();
+      17 |   await prisma.warehouse.deleteMany();
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:14:3)
+      at Object.<anonymous> (tests/integration/scan.test.ts:24:5)
+
+  ● Scan Integration Tests › GET /api/v1/scan/:uniqueProductId › should return recalled product with warning
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/scan.test.ts:120:28)
+
+  ● Scan Integration Tests › GET /api/v1/scan/:uniqueProductId › should return product with raw materials
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:48:42
+
+      45 // Create test producer
+      46 export const createTestProducer = async () => {
+      47   const passwordHash = await hashPassword('TestProducer123!');
+    → 48   const producer = await prisma.producer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      46 | export const createTestProducer = async () => {
+      47 |   const passwordHash = await hashPassword('TestProducer123!');
+    > 48 |   const producer = await prisma.producer.create({
+         |                    ^
+      49 |     data: {
+      50 |       email: 'test.producer@example.com',
+      51 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestProducer (tests/helpers/testHelpers.ts:48:20)
+      at Object.<anonymous> (tests/integration/scan.test.ts:146:24)
+
+  ● Scan Integration Tests › POST /api/v1/scan/:uniqueProductId/log › should log scan without authentication
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/scan.test.ts:184:28)
+
+  ● Scan Integration Tests › POST /api/v1/scan/:uniqueProductId/log › should log scan with authentication and consumer ID
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:28:25
+
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+      27 await prisma.manufacturer.deleteMany();
+    → 28 await prisma.producer.deleteMany(
+    Foreign key constraint violated: `ProducerProfile_producerId_fkey (index)`
+
+      26 |   await prisma.distributor.deleteMany();
+      27 |   await prisma.manufacturer.deleteMany();
+    > 28 |   await prisma.producer.deleteMany();
+         |   ^
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+      31 |
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:28:3)
+      at Object.<anonymous> (tests/integration/scan.test.ts:24:5)
+
+  ● Scan Integration Tests › POST /api/v1/scan/:uniqueProductId/log › should log scan with coordinates
+
+    expected 201 "Created", got 400 "Bad Request"
+
+      242 |           longitude: 77.5946,
+      243 |         })
+    > 244 |         .expect(201);
+          |          ^
+      245 |
+      246 |       expect(response.body.success).toBe(true);
+      247 |       expect(response.body.data.scanLog.latitude).toBe(12.9716);
+
+      at Object.<anonymous> (tests/integration/scan.test.ts:244:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ● Scan Integration Tests › POST /api/v1/scan/:uniqueProductId/log › should log scan with device info
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/scan.test.ts:252:28)
+
+  ● Scan Integration Tests › POST /api/v1/scan/:uniqueProductId/log › should return 404 for non-existent product scan log
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:28:25
+
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+      27 await prisma.manufacturer.deleteMany();
+    → 28 await prisma.producer.deleteMany(
+    Foreign key constraint violated: `RawMaterial_producerId_fkey (index)`
+
+      26 |   await prisma.distributor.deleteMany();
+      27 |   await prisma.manufacturer.deleteMany();
+    > 28 |   await prisma.producer.deleteMany();
+         |   ^
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+      31 |
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:28:3)
+      at Object.<anonymous> (tests/integration/scan.test.ts:24:5)
+
+  ● Scan Integration Tests › POST /api/v1/scan/:uniqueProductId/log › should create multiple scan logs for same product
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/scan.test.ts:280:28)
+
+  ● Scan Integration Tests › POST /api/v1/scan/:uniqueProductId/log › should track scan timestamps correctly
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:77:50
+
+      74 // Create test manufacturer
+      75 export const createTestManufacturer = async () => {
+      76   const passwordHash = await hashPassword('TestManufacturer123!');
+    → 77   const manufacturer = await prisma.manufacturer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      75 | export const createTestManufacturer = async () => {
+      76 |   const passwordHash = await hashPassword('TestManufacturer123!');
+    > 77 |   const manufacturer = await prisma.manufacturer.create({
+         |                        ^
+      78 |     data: {
+      79 |       email: 'test.manufacturer@example.com',
+      80 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestManufacturer (tests/helpers/testHelpers.ts:77:24)
+      at Object.<anonymous> (tests/integration/scan.test.ts:309:28)
+
+  ● Scan Integration Tests › Product Information Display › should return product with producer information if available
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.manufacturer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:27:29
+
+      24 await prisma.consumer.deleteMany();
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+    → 27 await prisma.manufacturer.deleteMany(
+    Foreign key constraint violated: `ManufacturerProfile_manufacturerId_fkey (index)`
+
+      25 |   await prisma.retailer.deleteMany();
+      26 |   await prisma.distributor.deleteMany();
+    > 27 |   await prisma.manufacturer.deleteMany();
+         |   ^
+      28 |   await prisma.producer.deleteMany();
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:27:3)
+      at Object.<anonymous> (tests/integration/scan.test.ts:24:5)
+
+  ● Scan Integration Tests › Scan Analytics › should track scan count for product
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.product.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:14:24
+
+      11 await prisma.storageCondition.deleteMany();
+      12 await prisma.batchEvent.deleteMany();
+      13 await prisma.productRawMaterial.deleteMany();
+    → 14 await prisma.product.deleteMany(
+    Foreign key constraint violated: `BatchEvent_productId_fkey (index)`
+
+      12 |   await prisma.batchEvent.deleteMany();
+      13 |   await prisma.productRawMaterial.deleteMany();
+    > 14 |   await prisma.product.deleteMany();
+         |   ^
+      15 |   await prisma.rawMaterial.deleteMany();
+      16 |   await prisma.retailStore.deleteMany();
+      17 |   await prisma.warehouse.deleteMany();
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:14:3)
+      at Object.<anonymous> (tests/integration/scan.test.ts:24:5)
+
+  ● Scan Integration Tests › Scan Analytics › should track unique consumer scans
+
+    expected 201 "Created", got 400 "Bad Request"
+
+      462 |         .set('Authorization', `Bearer ${token1}`)
+      463 |         .send({ location: 'Location A' })
+    > 464 |         .expect(201);
+          |          ^
+      465 |
+      466 |       // Consumer 2 scans
+      467 |       await request(app)
+
+      at Object.<anonymous> (tests/integration/scan.test.ts:464:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+ FAIL  tests/integration/producer.test.ts (34.669 s)
+  Producer Integration Tests
+    GET /api/v1/producers/me
+      × should get authenticated producer account (1390 ms)
+      √ should reject unauthenticated request (460 ms)
+    POST /api/v1/producers/me/profile
+      × should create producer profile with valid data (733 ms)
+      × should reject creating duplicate profile (872 ms)
+    GET /api/v1/producers/me/profile
+      × should get producer profile (1038 ms)
+    PATCH /api/v1/producers/me/profile
+      × should update producer profile (1058 ms)
+    POST /api/v1/producers/me/raw-materials
+      × should add raw material for verified producer (897 ms)
+      √ should reject raw material creation for unverified producer (496 ms)
+    GET /api/v1/producers/me/raw-materials
+      × should list all raw materials for producer (855 ms)
+    GET /api/v1/producers/me/raw-materials/:id
+      × should get specific raw material (778 ms)
+      √ should reject getting another producer's raw material (1014 ms)
+    PATCH /api/v1/producers/me/raw-materials/:id
+      × should update raw material (1057 ms)
+    DELETE /api/v1/producers/me/raw-materials/:id
+      × should delete raw material (1076 ms)
+    POST /api/v1/producers/me/products
+      × should create product for verified producer (1036 ms)
+      √ should reject product creation for unverified producer (488 ms)
+    GET /api/v1/producers/me/products
+      × should list all products for producer (833 ms)
+      × should filter products by status (1106 ms)
+
+  ● Producer Integration Tests › GET /api/v1/producers/me › should get authenticated producer account
+
+    TypeError: Cannot read properties of undefined (reading 'id')
+
+      38 |
+      39 |       expect(response.body.success).toBe(true);
+    > 40 |       expect(response.body.data.producer.id).toBe(producer.id);
+         |                                          ^
+      41 |       expect(response.body.data.producer.email).toBe(producer.email);
+      42 |     });
+      43 |
+
+      at Object.<anonymous> (tests/integration/producer.test.ts:40:42)
+
+  ● Producer Integration Tests › POST /api/v1/producers/me/profile › should create producer profile with valid data
+
+    TypeError: Cannot read properties of undefined (reading 'businessName')
+
+      73 |
+      74 |       expect(response.body.success).toBe(true);
+    > 75 |       expect(response.body.data.profile.businessName).toBe(
+         |                                         ^
+      76 |         profileData.businessName,
+      77 |       );
+      78 |       expect(response.body.data.profile.producerType).toBe(
+
+      at Object.<anonymous> (tests/integration/producer.test.ts:75:41)
+
+  ● Producer Integration Tests › POST /api/v1/producers/me/profile › should reject creating duplicate profile
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:48:42
+
+      45 // Create test producer
+      46 export const createTestProducer = async () => {
+      47   const passwordHash = await hashPassword('TestProducer123!');
+    → 48   const producer = await prisma.producer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      46 | export const createTestProducer = async () => {
+      47 |   const passwordHash = await hashPassword('TestProducer123!');
+    > 48 |   const producer = await prisma.producer.create({
+         |                    ^
+      49 |     data: {
+      50 |       email: 'test.producer@example.com',
+      51 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestProducer (tests/helpers/testHelpers.ts:48:20)
+      at Object.<anonymous> (tests/integration/producer.test.ts:84:24)
+
+  ● Producer Integration Tests › GET /api/v1/producers/me/profile › should get producer profile
+
+    expect(received).toHaveProperty(path)
+
+    Matcher error: received value must not be null nor undefined
+
+    Received has value: undefined
+
+      107 |
+      108 |       expect(response.body.success).toBe(true);
+    > 109 |       expect(response.body.data.profile).toHaveProperty("businessName");
+          |                                          ^
+      110 |       expect(response.body.data.profile).toHaveProperty("producerType");
+      111 |     });
+      112 |   });
+
+      at Object.<anonymous> (tests/integration/producer.test.ts:109:42)
+
+  ● Producer Integration Tests › PATCH /api/v1/producers/me/profile › should update producer profile
+
+    TypeError: Cannot read properties of undefined (reading 'businessName')
+
+      127 |
+      128 |       expect(response.body.success).toBe(true);
+    > 129 |       expect(response.body.data.profile.businessName).toBe("Updated Farm Name");
+          |                                         ^
+      130 |     });
+      131 |   });
+      132 |
+
+      at Object.<anonymous> (tests/integration/producer.test.ts:129:41)
+
+  ● Producer Integration Tests › POST /api/v1/producers/me/raw-materials › should add raw material for verified producer
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:48:42
+
+      45 // Create test producer
+      46 export const createTestProducer = async () => {
+      47   const passwordHash = await hashPassword('TestProducer123!');
+    → 48   const producer = await prisma.producer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      46 | export const createTestProducer = async () => {
+      47 |   const passwordHash = await hashPassword('TestProducer123!');
+    > 48 |   const producer = await prisma.producer.create({
+         |                    ^
+      49 |     data: {
+      50 |       email: 'test.producer@example.com',
+      51 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestProducer (tests/helpers/testHelpers.ts:48:20)
+      at Object.<anonymous> (tests/integration/producer.test.ts:139:24)
+
+  ● Producer Integration Tests › GET /api/v1/producers/me/raw-materials › should list all raw materials for producer
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producerProfile.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:57:32
+
+      54   },
+      55 });
+      56
+    → 57 await prisma.producerProfile.create(
+    Foreign key constraint violated: `ProducerProfile_producerId_fkey (index)`
+
+      55 |   });
+      56 |
+    > 57 |   await prisma.producerProfile.create({
+         |   ^
+      58 |     data: {
+      59 |       producerId: producer.id,
+      60 |       businessName: 'Test Farm',
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestProducer (tests/helpers/testHelpers.ts:57:3)
+      at Object.<anonymous> (tests/integration/producer.test.ts:203:24)
+
+  ● Producer Integration Tests › GET /api/v1/producers/me/raw-materials/:id › should get specific raw material
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producerProfile.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:57:32
+
+      54   },
+      55 });
+      56
+    → 57 await prisma.producerProfile.create(
+    Foreign key constraint violated: `ProducerProfile_producerId_fkey (index)`
+
+      55 |   });
+      56 |
+    > 57 |   await prisma.producerProfile.create({
+         |   ^
+      58 |     data: {
+      59 |       producerId: producer.id,
+      60 |       businessName: 'Test Farm',
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestProducer (tests/helpers/testHelpers.ts:57:3)
+      at Object.<anonymous> (tests/integration/producer.test.ts:238:24)
+
+  ● Producer Integration Tests › PATCH /api/v1/producers/me/raw-materials/:id › should update raw material
+
+    TypeError: Cannot read properties of undefined (reading 'quantity')
+
+      314 |
+      315 |       expect(response.body.success).toBe(true);
+    > 316 |       expect(response.body.data.rawMaterial.quantity).toBe(1500);
+          |                                             ^
+      317 |       expect(response.body.data.rawMaterial.storageLocation).toBe(
+      318 |         "Warehouse B",
+      319 |       );
+
+      at Object.<anonymous> (tests/integration/producer.test.ts:316:45)
+
+  ● Producer Integration Tests › DELETE /api/v1/producers/me/raw-materials/:id › should delete raw material
+
+    expected 200 "OK", got 400 "Bad Request"
+
+      339 |         .delete(`/api/v1/producers/me/raw-materials/${rawMaterial.id}`)
+      340 |         .set("Authorization", `Bearer ${accessToken}`)
+    > 341 |         .expect(200);
+          |          ^
+      342 |
+      343 |       expect(response.body.success).toBe(true);
+      344 |
+
+      at Object.<anonymous> (tests/integration/producer.test.ts:341:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ● Producer Integration Tests › POST /api/v1/producers/me/products › should create product for verified producer
+
+    expected 201 "Created", got 400 "Bad Request"
+
+      376 |         .set("Authorization", `Bearer ${accessToken}`)
+      377 |         .send(productData)
+    > 378 |         .expect(201);
+          |          ^
+      379 |
+      380 |       expect(response.body.success).toBe(true);
+      381 |       expect(response.body.data.product.name).toBe(productData.name);
+
+      at Object.<anonymous> (tests/integration/producer.test.ts:378:10)
+      ----
+      at Test._assertStatus (node_modules/supertest/lib/test.js:252:14)
+      at node_modules/supertest/lib/test.js:308:13
+      at Test._assertFunction (node_modules/supertest/lib/test.js:285:13)
+      at Test.assert (node_modules/supertest/lib/test.js:164:23)
+      at Server.localAssert (node_modules/supertest/lib/test.js:120:14)
+
+  ● Producer Integration Tests › GET /api/v1/producers/me/products › should list all products for producer
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producerProfile.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:57:32
+
+      54   },
+      55 });
+      56
+    → 57 await prisma.producerProfile.create(
+    Foreign key constraint violated: `ProducerProfile_producerId_fkey (index)`
+
+      55 |   });
+      56 |
+    > 57 |   await prisma.producerProfile.create({
+         |   ^
+      58 |     data: {
+      59 |       producerId: producer.id,
+      60 |       businessName: 'Test Farm',
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestProducer (tests/helpers/testHelpers.ts:57:3)
+      at Object.<anonymous> (tests/integration/producer.test.ts:427:24)
+
+  ● Producer Integration Tests › GET /api/v1/producers/me/products › should filter products by status
+
+    expect(received).toHaveLength(expected)
+
+    Matcher error: received value must have a length property whose value must be a number
+
+    Received has value: undefined
+
+      502 |
+      503 |       expect(response.body.success).toBe(true);
+    > 504 |       expect(response.body.data.products).toHaveLength(1);
+          |                                           ^
+      505 |       expect(response.body.data.products[0].status).toBe("ACTIVE");
+      506 |     });
+      507 |   });
+
+      at Object.<anonymous> (tests/integration/producer.test.ts:504:43)
+
+::ffff:127.0.0.1 - - [13/May/2026:15:30:31 +0000] "POST /api/v1/retailers/register HTTP/1.1" 201 210 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:32 +0000] "POST /api/v1/retailers/login HTTP/1.1" 200 659 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:33 +0000] "POST /api/v1/consumers/register HTTP/1.1" 201 686 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:34 +0000] "POST /api/v1/consumers/login HTTP/1.1" 200 661 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:35 +0000] "POST /api/v1/admin/login HTTP/1.1" 200 619 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:36 +0000] "POST /api/v1/admin/login HTTP/1.1" 401 47 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:38 +0000] "PATCH /api/v1/producers/me/password HTTP/1.1" 200 67 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:39 +0000] "POST /api/v1/producers/login HTTP/1.1" 200 650 "-" "-"
+::ffff:127.0.0.1 - - [13/May/2026:15:30:40 +0000] "PATCH /api/v1/producers/me/password HTTP/1.1" 400 57 "-" "-"
+ FAIL  tests/integration/auth.test.ts (44.363 s)
+  Authentication Integration Tests
+    POST /api/v1/producers/register
+      × should register a new producer with valid data (1378 ms)
+      √ should reject registration with duplicate email (937 ms)
+      × should reject registration with weak password (186 ms)
+    POST /api/v1/producers/login
+      √ should login existing producer with correct credentials (1402 ms)
+      × should reject login with incorrect password (959 ms)
+      √ should reject login with non-existent email (546 ms)
+    POST /api/v1/producers/refresh
+      √ should refresh access token with valid refresh token (1226 ms)
+      × should reject invalid refresh token (485 ms)
+    POST /api/v1/producers/logout
+      √ should logout authenticated producer (1202 ms)
+    POST /api/v1/manufacturers/register
+      √ should register a new manufacturer with valid data (1146 ms)
+      √ should reject duplicate manufacturer email (996 ms)
+    POST /api/v1/manufacturers/login
+      √ should login existing manufacturer (1501 ms)
+    POST /api/v1/distributors/register
+      × should register a new distributor (1067 ms)
+    POST /api/v1/distributors/login
+      √ should login existing distributor (1413 ms)
+    POST /api/v1/retailers/register
+      × should register a new retailer (1129 ms)
+    POST /api/v1/retailers/login
+      √ should login existing retailer (1311 ms)
+    POST /api/v1/consumers/register
+      √ should register a new consumer (1055 ms)
+    POST /api/v1/consumers/login
+      √ should login existing consumer (1298 ms)
+    POST /api/v1/admin/login
+      √ should login existing admin (1238 ms)
+      √ should reject admin login with wrong credentials (1099 ms)
+    PATCH /api/v1/producers/me/password
+      √ should change password for authenticated producer (2058 ms)
+      √ should reject password change with incorrect current password (1336 ms)
+
+  ● Authentication Integration Tests › POST /api/v1/producers/register › should register a new producer with valid data
+
+    expect(received).toHaveProperty(path)
+
+    Expected path: "producer"
+    Received path: []
+
+    Received value: {"createdAt": "2026-05-13T15:30:16.721Z", "email": "producer.1778686215905@example.com", "id": "73a8455c-baeb-4cd9-9531-379b1fe412e4", "isProfileComplete": false, "verificationStatus": "PENDING"}
+
+      42 |
+      43 |       expect(response.body.success).toBe(true);
+    > 44 |       expect(response.body.data).toHaveProperty('producer');
+         |                                  ^
+      45 |       expect(response.body.data).toHaveProperty('accessToken');
+      46 |       expect(response.body.data).toHaveProperty('refreshToken');
+      47 |       expect(response.body.data.producer.email).toBe(producerData.email);
+
+      at Object.<anonymous> (tests/integration/auth.test.ts:44:34)
+
+  ● Authentication Integration Tests › POST /api/v1/producers/register › should reject registration with weak password
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.product.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:14:24
+
+      11 await prisma.storageCondition.deleteMany();
+      12 await prisma.batchEvent.deleteMany();
+      13 await prisma.productRawMaterial.deleteMany();
+    → 14 await prisma.product.deleteMany(
+    Foreign key constraint violated: `BatchEvent_productId_fkey (index)`
+
+      12 |   await prisma.batchEvent.deleteMany();
+      13 |   await prisma.productRawMaterial.deleteMany();
+    > 14 |   await prisma.product.deleteMany();
+         |   ^
+      15 |   await prisma.rawMaterial.deleteMany();
+      16 |   await prisma.retailStore.deleteMany();
+      17 |   await prisma.warehouse.deleteMany();
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:14:3)
+      at Object.<anonymous> (tests/integration/auth.test.ts:27:5)
+
+  ● Authentication Integration Tests › POST /api/v1/producers/login › should reject login with incorrect password
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.create()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:48:42
+
+      45 // Create test producer
+      46 export const createTestProducer = async () => {
+      47   const passwordHash = await hashPassword('TestProducer123!');
+    → 48   const producer = await prisma.producer.create(
+    Unique constraint failed on the fields: (`email`)
+
+      46 | export const createTestProducer = async () => {
+      47 |   const passwordHash = await hashPassword('TestProducer123!');
+    > 48 |   const producer = await prisma.producer.create({
+         |                    ^
+      49 |     data: {
+      50 |       email: 'test.producer@example.com',
+      51 |       passwordHash,
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at createTestProducer (tests/helpers/testHelpers.ts:48:20)
+      at Object.<anonymous> (tests/integration/auth.test.ts:98:7)
+
+  ● Authentication Integration Tests › POST /api/v1/producers/refresh › should reject invalid refresh token
+
+    PrismaClientKnownRequestError:
+    Invalid `prisma.producer.deleteMany()` invocation in
+    C:\coding\bgihackathonfinal\backend\tests\helpers\testHelpers.ts:28:25
+
+      25 await prisma.retailer.deleteMany();
+      26 await prisma.distributor.deleteMany();
+      27 await prisma.manufacturer.deleteMany();
+    → 28 await prisma.producer.deleteMany(
+    Foreign key constraint violated: `ProducerProfile_producerId_fkey (index)`
+
+      26 |   await prisma.distributor.deleteMany();
+      27 |   await prisma.manufacturer.deleteMany();
+    > 28 |   await prisma.producer.deleteMany();
+         |   ^
+      29 |   await prisma.admin.deleteMany();
+      30 | };
+      31 |
+
+      at $n.handleRequestError (node_modules/@prisma/client/runtime/library.js:121:7315)
+      at $n.handleAndLogRequestError (node_modules/@prisma/client/runtime/library.js:121:6623)
+      at $n.request (node_modules/@prisma/client/runtime/library.js:121:6307)
+      at l (node_modules/@prisma/client/runtime/library.js:130:9633)
+      at cleanupDatabase (tests/helpers/testHelpers.ts:28:3)
+      at Object.<anonymous> (tests/integration/auth.test.ts:27:5)
+
+  ● Authentication Integration Tests › POST /api/v1/distributors/register › should register a new distributor
+
+    expect(received).toHaveProperty(path)
+
+    Expected path: "distributor"
+    Received path: []
+
+    Received value: {"createdAt": "2026-05-13T15:30:28.387Z", "email": "distributor.1778686227864@example.com", "id": "cb4f6c5e-3989-4071-8a24-06e0d430b3b4", "isProfileComplete": false, "verificationStatus": "PENDING"}
+
+      237 |
+      238 |       expect(response.body.success).toBe(true);
+    > 239 |       expect(response.body.data).toHaveProperty('distributor');
+          |                                  ^
+      240 |       expect(response.body.data).toHaveProperty('accessToken');
+      241 |     });
+      242 |   });
+
+      at Object.<anonymous> (tests/integration/auth.test.ts:239:34)
+
+  ● Authentication Integration Tests › POST /api/v1/retailers/register › should register a new retailer
+
+    expect(received).toHaveProperty(path)
+
+    Expected path: "retailer"
+    Received path: []
+
+    Received value: {"createdAt": "2026-05-13T15:30:30.929Z", "email": "retailer.1778686230423@example.com", "id": "0af19c05-4472-4723-a5e4-1789f77017d4", "isProfileComplete": false, "verificationStatus": "PENDING"}
+
+      275 |
+      276 |       expect(response.body.success).toBe(true);
+    > 277 |       expect(response.body.data).toHaveProperty('retailer');
+          |                                  ^
+      278 |       expect(response.body.data).toHaveProperty('accessToken');
+      279 |     });
+      280 |   });
+
+      at Object.<anonymous> (tests/integration/auth.test.ts:277:34)
+
+-----------------------------|---------|----------|---------|---------|-------------------------------------------------
+File                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-----------------------------|---------|----------|---------|---------|-------------------------------------------------
+All files                    |   41.83 |    16.85 |   32.07 |   38.96 |
+ src                         |   59.55 |    72.22 |   28.57 |   59.55 |
+  app.ts                     |   59.55 |    72.22 |   28.57 |   59.55 | 40,56-66,74,81,98,140-155,161-162,166-167,172
+ src/config                  |   82.35 |    66.66 |     100 |   81.25 |
+  db.ts                      |     100 |       80 |     100 |     100 | 5
+  env.ts                     |      70 |        0 |     100 |      70 | 21-23
+ src/middleware              |   48.06 |       32 |   55.55 |   45.08 |
+  auth.ts                    |   45.83 |    29.41 |   66.66 |   43.47 | 47-80,84-85,98,104-114
+  errorHandler.ts            |   28.57 |        0 |       0 |   21.05 | 11-48,54
+  optionalAuth.ts            |   55.55 |    46.15 |     100 |   54.28 | 32-54,66-78,94
+  requireProfile.ts          |      50 |       40 |     100 |   45.45 | 10-11,16-17,21-25
+  requireVerified.ts         |   66.66 |       60 |     100 |   63.63 | 10-11,16-17
+ src/modules/admin           |    34.6 |     1.73 |       5 |   27.13 |
+  admin.controller.ts        |   25.87 |     1.33 |    5.26 |   18.13 | ...-346,356-372,380-400,410-424,432-446,456-460
+  admin.routes.ts            |     100 |      100 |     100 |     100 |
+  admin.service.ts           |   35.46 |      2.5 |    4.76 |   25.61 | ...-549,562-623,639-668,676-717,729-801,831-894
+ src/modules/batchEvent      |   76.92 |    44.82 |     100 |      75 |
+  batchEvent.controller.ts   |   72.97 |     37.5 |     100 |   70.58 | 54-55,68-72,90-91,100,118-119,128
+  batchEvent.routes.ts       |     100 |      100 |     100 |     100 |
+  batchEvent.service.ts      |   74.19 |    53.84 |     100 |   71.42 | 31,35-41,157-218,300
+ src/modules/consumer        |   33.33 |        0 |      20 |   33.33 |
+  consumer.controller.ts     |   23.17 |        0 |      20 |   23.17 | 58,72-211
+  consumer.routes.ts         |     100 |      100 |     100 |     100 |
+  consumer.service.ts        |   30.88 |        0 |      20 |   30.88 | 44,98,105,142-366
+ src/modules/distributor     |   19.16 |      4.7 |    12.5 |   18.72 |
+  distributor.controller.ts  |    8.84 |    10.25 |    12.5 |    8.84 | 11-12,21,30-31,37-328
+  distributor.routes.ts      |   63.15 |      100 |    12.5 |    64.7 | 30,35,44,49,54,67,76,85,94,103,116,125
+  distributor.service.ts     |   17.64 |        0 |    12.5 |   17.64 | 83,111,120,155-537
+ src/modules/manufacturer    |   33.24 |     10.2 |   27.77 |   31.49 |
+  manufacturer.controller.ts |   39.56 |     3.44 |   26.31 |   33.33 | ...,440,448-472,480-504,512-525,533-546,554-567
+  manufacturer.routes.ts     |     100 |      100 |     100 |     100 |
+  manufacturer.service.ts    |   18.61 |    13.04 |   29.41 |   20.23 | ...-325,335,339,370-375,384,391-538,563,574-756
+ src/modules/producer        |   69.32 |     23.8 |   81.81 |   66.12 |
+  producer.controller.ts     |    60.1 |    15.49 |    87.5 |   56.49 | ...,435-441,453-454,458,472-491,499,511-512,517
+  producer.routes.ts         |     100 |      100 |     100 |     100 |
+  producer.service.ts        |   78.04 |    41.17 |   76.47 |   74.76 | ...,344,369-383,388-393,412,438,466-474,505-545
+ src/modules/retailer        |    21.9 |     7.27 |   14.28 |   21.42 |
+  retailer.controller.ts     |   10.48 |     12.9 |   14.28 |   10.48 | 11-12,18,27-28,34-253
+  retailer.routes.ts         |    64.7 |      100 |   14.28 |   66.66 | 30,35,44,49,54,67,76,85,94,103
+  retailer.service.ts        |   21.42 |        0 |   14.28 |   21.42 | 70,98,107,142-430
+ src/modules/scan            |   68.91 |    34.48 |   66.66 |   69.11 |
+  scan.controller.ts         |   83.33 |    33.33 |     100 |   81.81 | 36,70,73-77
+  scan.routes.ts             |     100 |      100 |     100 |     100 |
+  scan.service.ts            |   55.81 |       35 |      50 |   56.41 | 20-37,83,143-157,234,282-313
+ src/scripts                 |       0 |        0 |       0 |       0 |
+  seedAdmin.ts               |       0 |        0 |       0 |       0 | 1-51
+ src/utils                   |   78.08 |    41.66 |   83.33 |   73.77 |
+  hash.ts                    |     100 |      100 |     100 |     100 |
+  jwt.ts                     |   81.81 |    16.66 |     100 |   78.57 | 38,47,59-65
+  paginate.ts                |     100 |      100 |     100 |     100 |
+  qr.ts                      |   33.33 |        0 |       0 |   23.07 | 13-25,33-44
+  uniqueId.ts                |     100 |      100 |     100 |     100 |
+-----------------------------|---------|----------|---------|---------|-------------------------------------------------
+Test Suites: 6 failed, 1 passed, 7 total
+Tests:       68 failed, 43 passed, 111 total
+Snapshots:   0 total
+Time:        49.164 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

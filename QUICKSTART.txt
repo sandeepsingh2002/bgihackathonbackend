@@ -1,0 +1,225 @@
+============================================
+SMART TRACEABILITY SYSTEM - QUICK START
+============================================
+
+STEP 1: INSTALL DEPENDENCIES
+-----------------------------
+cd backend
+npm install
+
+STEP 2: SETUP ENVIRONMENT
+--------------------------
+The .env file is already configured with development defaults.
+Update the DATABASE_URL if needed:
+
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/traceability
+
+For production, change all JWT secrets!
+
+STEP 3: SETUP DATABASE
+----------------------
+# Generate Prisma Client
+npm run prisma:generate
+
+# Create database and run migrations
+npm run prisma:migrate
+
+# (Optional) Open Prisma Studio to view database
+npm run prisma:studio
+
+STEP 4: SEED ADMIN USER
+-----------------------
+npm run seed:admin
+
+Default credentials:
+Email: admin@traceability.com
+Password: Admin@123456
+
+STEP 5: START SERVER
+--------------------
+npm run dev
+
+Server will start at: http://localhost:4000
+API URL: http://localhost:4000/api/v1
+
+STEP 6: TEST THE API
+--------------------
+Use the API_EXAMPLES.http file with VS Code REST Client extension
+or use Postman/Insomnia with the examples provided.
+
+Test health check:
+curl http://localhost:4000/health
+
+Test admin login:
+curl -X POST http://localhost:4000/api/v1/admin/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@traceability.com","password":"Admin@123456"}'
+
+============================================
+TYPICAL WORKFLOW
+============================================
+
+1. PRODUCER JOURNEY
+-------------------
+1. Register: POST /api/v1/producers/register
+2. Login: POST /api/v1/producers/login
+3. Create Profile: POST /api/v1/producers/me/profile
+4. Wait for Admin Verification
+5. Add Raw Materials: POST /api/v1/producers/me/raw-materials
+6. Create Products: POST /api/v1/producers/me/products
+
+2. MANUFACTURER JOURNEY
+-----------------------
+1. Register: POST /api/v1/manufacturers/register
+2. Login: POST /api/v1/manufacturers/login
+3. Create Profile: POST /api/v1/manufacturers/me/profile
+4. Wait for Admin Verification
+5. Create Products: POST /api/v1/manufacturers/me/products
+   (This auto-generates uniqueProductId and QR code)
+6. Record Events: POST /api/v1/events
+7. Download QR: GET /api/v1/manufacturers/me/products/:id/qr
+
+3. DISTRIBUTOR JOURNEY
+----------------------
+1. Register: POST /api/v1/distributors/register
+2. Login: POST /api/v1/distributors/login
+3. Create Profile: POST /api/v1/distributors/me/profile
+4. Wait for Admin Verification
+5. Add Warehouses: POST /api/v1/distributors/me/warehouses
+6. Record Events: POST /api/v1/events (RECEIVED_AT_WAREHOUSE)
+7. Log Storage: POST /api/v1/distributors/me/warehouses/:id/conditions
+
+4. RETAILER JOURNEY
+-------------------
+1. Register: POST /api/v1/retailers/register
+2. Login: POST /api/v1/retailers/login
+3. Create Profile: POST /api/v1/retailers/me/profile
+4. Wait for Admin Verification
+5. Add Stores: POST /api/v1/retailers/me/stores
+6. Record Events: POST /api/v1/events (RECEIVED_AT_RETAIL, SHELVED, SOLD)
+
+5. CONSUMER JOURNEY
+-------------------
+1. Register: POST /api/v1/consumers/register (NO VERIFICATION NEEDED)
+2. Login: POST /api/v1/consumers/login
+3. Scan Product: GET /api/v1/scan/:uniqueProductId
+4. View History: GET /api/v1/consumers/me/scans
+
+6. ADMIN WORKFLOW
+-----------------
+1. Login: POST /api/v1/admin/login
+2. View Dashboard: GET /api/v1/admin/dashboard
+3. List Pending: GET /api/v1/admin/producers?verificationStatus=PENDING
+4. Verify Entity: PATCH /api/v1/admin/producers/:id/verify
+5. View Products: GET /api/v1/admin/products
+6. Recall Product: PATCH /api/v1/admin/products/:id/recall
+
+============================================
+PROJECT STRUCTURE
+============================================
+
+backend/
+├── prisma/
+│   └── schema.prisma         # Database schema
+├── src/
+│   ├── config/
+│   │   ├── db.ts            # Prisma client
+│   │   └── env.ts           # Environment validation
+│   ├── middleware/
+│   │   ├── auth.ts          # JWT authentication
+│   │   ├── errorHandler.ts # Global error handler
+│   │   ├── optionalAuth.ts # Optional auth for public routes
+│   │   ├── requireProfile.ts
+│   │   └── requireVerified.ts
+│   ├── utils/
+│   │   ├── hash.ts          # bcrypt helpers
+│   │   ├── jwt.ts           # JWT signing/verification
+│   │   ├── paginate.ts      # Pagination helpers
+│   │   ├── qr.ts            # QR code generation
+│   │   └── uniqueId.ts      # Product ID generation
+│   ├── modules/
+│   │   ├── admin/           # Admin module
+│   │   ├── producer/        # Producer module
+│   │   ├── manufacturer/    # Manufacturer module
+│   │   ├── distributor/     # Distributor module
+│   │   ├── retailer/        # Retailer module
+│   │   ├── consumer/        # Consumer module
+│   │   ├── batchEvent/      # Batch event tracking
+│   │   └── scan/            # Public product scanning
+│   ├── scripts/
+│   │   └── seedAdmin.ts     # Seed admin user
+│   └── app.ts               # Express app entry point
+├── .env                      # Environment variables
+├── .env.example             # Environment template
+├── package.json             # Dependencies
+├── tsconfig.json            # TypeScript config
+├── API_EXAMPLES.http        # API request examples
+└── SETUP.txt                # Detailed setup guide
+
+============================================
+KEY FEATURES IMPLEMENTED
+============================================
+
+✅ Multi-entity authentication (Producer, Manufacturer, Distributor, Retailer, Consumer, Admin)
+✅ Profile completion tracking
+✅ Admin verification workflow
+✅ JWT access + refresh token system
+✅ Unique product ID generation (TRK-YYYY-XXXXXXXX)
+✅ QR code auto-generation for products
+✅ Batch event tracking (complete supply chain timeline)
+✅ Public product scanning (no auth required)
+✅ Storage condition monitoring with alerts
+✅ Raw material tracking
+✅ Warehouse & retail store management
+✅ Product recall functionality
+✅ Comprehensive admin dashboard
+✅ Pagination support on all list endpoints
+✅ Rate limiting on auth endpoints
+✅ Zod input validation
+✅ Prisma ORM with PostgreSQL
+✅ TypeScript for type safety
+✅ Error handling middleware
+✅ CORS & Helmet security
+
+============================================
+TROUBLESHOOTING
+============================================
+
+TypeScript errors?
+→ Run: npm install && npm run prisma:generate
+
+Database connection failed?
+→ Check PostgreSQL is running
+→ Verify DATABASE_URL in .env
+→ Create database: createdb traceability
+
+Port 4000 already in use?
+→ Change PORT in .env file
+→ Or kill process: lsof -ti:4000 | xargs kill
+
+Migration errors?
+→ Reset database: npx prisma migrate reset
+→ Then run: npm run prisma:migrate
+
+Admin login fails?
+→ Run seed script again: npm run seed:admin
+→ Check console for credentials
+
+============================================
+NEXT STEPS
+============================================
+
+1. Test all endpoints using API_EXAMPLES.http
+2. Create test data for each entity type
+3. Test complete product journey from farm to consumer
+4. Customize QR code design if needed
+5. Add file upload for documents/photos
+6. Deploy to production server
+7. Setup HTTPS and domain
+8. Configure production environment variables
+9. Setup monitoring and logging
+10. Create backup strategy for database
+
+For detailed API documentation, see the original design document.
+
+HAPPY CODING! 🚀

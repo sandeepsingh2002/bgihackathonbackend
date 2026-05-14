@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traceability System - API Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .nav {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+        .method {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+        .get { background: #28a745; color: white; }
+        .post { background: #007bff; color: white; }
+        .patch { background: #ffc107; color: #333; }
+        .put { background: #17a2b8; color: white; }
+        .delete { background: #dc3545; color: white; }
+        .path {
+            font-family: 'Courier New', monospace;
+            color: #333;
+            font-weight: 500;
+        }
+        .auth-badge {
+            background: #ffc107;
+            color: #333;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #667eea;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Smart Traceability System</h1>
+            <p class="subtitle">Complete API Documentation v1.0.0</p>
+            <p style="margin-top: 15px;">Base URL: <code style="background: rgba(255,255,255,0.2); color: white;">http://localhost:4000/api/v1</code></p>
+        </header>
+
+        <nav class="nav">
+            <a href="#overview">Overview</a>
+            <a href="#authentication">Authentication</a>
+            <a href="#admin">Admin</a>
+            <a href="#producer">Producer</a>
+            <a href="#manufacturer">Manufacturer</a>
+            <a href="#distributor">Distributor</a>
+            <a href="#retailer">Retailer</a>
+            <a href="#consumer">Consumer</a>
+            <a href="#events">Batch Events</a>
+            <a href="#scan">Product Scan</a>
+        </nav>
+
+        <section id="overview" class="section">
+            <h2>📋 Overview</h2>
+            <p>The Smart Traceability System API enables comprehensive supply chain tracking from producer to consumer. Track products through every stage with QR codes, batch events, and real-time monitoring.</p>
+
+            <h3>Key Features</h3>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Multi-entity authentication (Producer, Manufacturer, Distributor, Retailer, Consumer, Admin)</li>
+                <li>Profile completion tracking & admin verification workflow</li>
+                <li>Unique product ID generation (TRK-YYYY-XXXXXXXX)</li>
+                <li>Automatic QR code generation for products</li>
+                <li>Complete supply chain event tracking</li>
+                <li>Public product scanning (no authentication required)</li>
+                <li>Raw material tracking & warehouse management</li>
+                <li>Product recall functionality</li>
+            </ul>
+
+            <div class="info-box" style="margin-top: 20px;">
+                <strong>📖 Additional Resources:</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>OpenAPI Spec:</strong> <code>openapi.yaml</code></li>
+                    <li><strong>API Examples:</strong> <code>API_EXAMPLES.http</code></li>
+                    <li><strong>Quick Start:</strong> <code>QUICKSTART.txt</code></li>
+                    <li><strong>Testing Guide:</strong> <code>TESTING_GUIDE.txt</code></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="authentication" class="section">
+            <h2>🔐 Authentication</h2>
+            <p>Most endpoints require JWT Bearer token authentication. Tokens are obtained through login endpoints.</p>
+
+            <h3>Token Types</h3>
+            <table>
+                <tr>
+                    <th>Token</th>
+                    <th>Expiry</th>
+                    <th>Usage</th>
+                </tr>
+                <tr>
+                    <td>Access Token</td>
+                    <td>15 minutes</td>
+                    <td>Include in <code>Authorization: Bearer {token}</code> header</td>
+                </tr>
+                <tr>
+                    <td>Refresh Token</td>
+                    <td>7 days</td>
+                    <td>Used to obtain new access tokens</td>
+                </tr>
+            </table>
+
+            <h3>Verification Workflow</h3>
+            <div class="info-box">
+                <strong>Standard Flow:</strong> Register → Login → Create Profile → Wait for Admin Verification → Full Access<br>
+                <strong>Consumer Flow:</strong> Register → Login → Immediate Access (no verification needed)
+            </div>
+
+            <h3>Example: Using Authentication</h3>
+            <pre>
+// 1. Register
+POST /api/v1/producers/register
+Body: { "email": "farmer@example.com", "password": "SecurePass123!" }
+
+// 2. Login
+POST /api/v1/producers/login
+Body: { "email": "farmer@example.com", "password": "SecurePass123!" }
+Response: { "accessToken": "...", "refreshToken": "..." }
+
+// 3. Use Access Token
+GET /api/v1/producers/me
+Headers: { "Authorization": "Bearer YOUR_ACCESS_TOKEN" }
+
+// 4. Refresh Token (when access token expires)
+POST /api/v1/producers/refresh
+Body: { "refreshToken": "YOUR_REFRESH_TOKEN" }
+</pre>
+        </section>
+
+        <section id="admin" class="section">
+            <h2>👨‍💼 Admin Endpoints</h2>
+            <p>Admin operations for entity verification and platform oversight.</p>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/admin/login</span>
+                <p style="margin-top: 10px;">Admin authentication. Returns access and refresh tokens.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/admin/dashboard</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">Get dashboard statistics (entity counts, products, scans, alerts).</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/admin/producers</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">List all producers. Filter by <code>verificationStatus</code>, paginate with <code>page</code> & <code>limit</code>.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method patch">PATCH</span>
+                <span class="path">/admin/producers/:id/verify</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">Verify or reject producer. Body: <code>{ "action": "VERIFIED|REJECTED", "reason": "..." }</code></p>
+            </div>
+
+            <p style="margin-top: 20px;"><strong>Similar endpoints exist for:</strong> Manufacturers, Distributors, Retailers</p>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/admin/products</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">List all products with search and filtering.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method patch">PATCH</span>
+                <span class="path">/admin/products/:id/recall</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">Force recall a product. Creates RECALLED batch event.</p>
+            </div>
+        </section>
+
+        <section id="producer" class="section">
+            <h2>🌾 Producer Endpoints</h2>
+            <p>Producer/farmer operations for raw materials and product registration.</p>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/producers/register</span>
+                <p style="margin-top: 10px;">Register new producer account.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/producers/login</span>
+                <p style="margin-top: 10px;">Producer authentication.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/producers/me/profile</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">Create producer profile (required before operations).</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/producers/me/raw-materials</span>
+                <span class="auth-badge">🔒 Auth + Verified</span>
+                <p style="margin-top: 10px;">Add raw material batch (harvest, fishery catch, etc.).</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/producers/me/raw-materials</span>
+                <span class="auth-badge">🔒 Auth + Verified</span>
+                <p style="margin-top: 10px;">List all raw materials.</p>
+            </div>
+        </section>
+
+        <section id="manufacturer" class="section">
+            <h2>🏭 Manufacturer Endpoints</h2>
+            <p>Manufacturer operations for product creation and management.</p>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/manufacturers/register</span>
+                <p style="margin-top: 10px;">Register new manufacturer account.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/manufacturers/me/products</span>
+                <span class="auth-badge">🔒 Auth + Verified</span>
+                <p style="margin-top: 10px;">Create product with auto-generated unique ID and QR code.</p>
+                <pre>
+{
+  "name": "Organic Grape Juice",
+  "category": "Beverages",
+  "batchNumber": "BATCH-2024-001",
+  "unit": "litre",
+  "manufacturingDate": "2024-01-20T10:00:00Z",
+  "expiryDate": "2024-07-20T10:00:00Z",
+  "weight": 1000,
+  "packagingType": "Glass Bottle"
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/manufacturers/me/products</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">List all products. Filter by <code>status</code>, paginate.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/manufacturers/me/products/:id/qr</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">Download QR code image (PNG).</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/manufacturers/me/products/:id/timeline</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">Get complete event timeline for product.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method patch">PATCH</span>
+                <span class="path">/manufacturers/me/products/:id/status</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">Change product status (DRAFT → ACTIVE, ACTIVE → RECALLED).</p>
+            </div>
+        </section>
+
+        <section id="distributor" class="section">
+            <h2>🚚 Distributor Endpoints</h2>
+            <p>Distributor operations for warehouse and logistics management.</p>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/distributors/me/warehouses</span>
+                <span class="auth-badge">🔒 Auth + Verified</span>
+                <p style="margin-top: 10px;">Add warehouse/storage facility.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/distributors/me/warehouses/:id/conditions</span>
+                <span class="auth-badge">🔒 Auth + Verified</span>
+                <p style="margin-top: 10px;">Log storage conditions (temperature, humidity) for a product.</p>
+            </div>
+        </section>
+
+        <section id="retailer" class="section">
+            <h2>🏪 Retailer Endpoints</h2>
+            <p>Retailer operations for store and point-of-sale management.</p>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/retailers/me/stores</span>
+                <span class="auth-badge">🔒 Auth + Verified</span>
+                <p style="margin-top: 10px;">Add retail store location.</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/retailers/me/stores</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">List all stores.</p>
+            </div>
+        </section>
+
+        <section id="consumer" class="section">
+            <h2>👥 Consumer Endpoints</h2>
+            <p>Consumer operations for product scanning and history.</p>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/consumers/register</span>
+                <p style="margin-top: 10px;">Register consumer account (no verification needed).</p>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/consumers/me/scans</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">View scan history with pagination.</p>
+            </div>
+        </section>
+
+        <section id="events" class="section">
+            <h2>📦 Batch Events</h2>
+            <p>Supply chain event tracking across all entities.</p>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/events</span>
+                <span class="auth-badge">🔒 Auth + Verified</span>
+                <p style="margin-top: 10px;">Record new batch event. Auto-detects actor from authentication.</p>
+                <pre>
+{
+  "productId": "uuid",
+  "eventType": "PACKAGED",
+  "eventTime": "2024-01-20T14:00:00Z",
+  "locationText": "Manufacturing Unit, Pune",
+  "geoLat": 18.5204,
+  "geoLng": 73.8567,
+  "notes": "Quality checked and packaged"
+}</pre>
+            </div>
+
+            <h3>Event Types</h3>
+            <div class="info-box">
+                <code>HARVESTED</code>, <code>PROCESSED</code>, <code>PACKAGED</code>, <code>QUALITY_CHECKED</code>,
+                <code>DISPATCHED</code>, <code>RECEIVED_AT_WAREHOUSE</code>, <code>DISPATCHED_FROM_WAREHOUSE</code>,
+                <code>RECEIVED_AT_RETAIL</code>, <code>SHELVED</code>, <code>SOLD</code>, <code>RETURNED</code>, <code>RECALLED</code>
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/events/product/:productId</span>
+                <span class="auth-badge">🔒 Auth</span>
+                <p style="margin-top: 10px;">Get complete event timeline for a product.</p>
+            </div>
+        </section>
+
+        <section id="scan" class="section">
+            <h2>📱 Product Scan (Public)</h2>
+            <p>Public endpoints for QR code scanning and product verification.</p>
+
+            <div class="success-box">
+                <strong>✨ No Authentication Required!</strong> These endpoints are public for consumer use.
+            </div>
+
+            <div class="endpoint">
+                <span class="method get">GET</span>
+                <span class="path">/scan/:uniqueProductId</span>
+                <p style="margin-top: 10px;">Scan product by unique ID (e.g., TRK-2024-AB12CD34). Returns complete product information.</p>
+                <pre>
+Response:
+{
+  "product": { ... },
+  "producer": { "businessName": "...", "certifications": [...] },
+  "manufacturer": { ... },
+  "timeline": [ ... ],
+  "isAuthentic": true,
+  "isExpired": false,
+  "isRecalled": false,
+  "latestStorageCondition": { ... }
+}</pre>
+            </div>
+
+            <div class="endpoint">
+                <span class="method post">POST</span>
+                <span class="path">/scan/:uniqueProductId/log</span>
+                <span class="auth-badge">🔓 Optional Auth</span>
+                <p style="margin-top: 10px;">Log scan event for analytics. Can include location and device info.</p>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Product Status Flags:</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>isRecalled: true</code> - Product has been recalled, do not consume</li>
+                    <li><code>isExpired: true</code> - Product is past expiry date</li>
+                    <li><code>isAuthentic: true</code> - Product exists in system and is valid</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🔧 Common Patterns</h2>
+
+            <h3>Pagination</h3>
+            <p>All list endpoints support pagination:</p>
+            <pre>
+GET /api/v1/producers/me/products?page=1&limit=10
+
+Response:
+{
+  "data": [...],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 45,
+    "totalPages": 5,
+    "hasNext": true,
+    "hasPrev": false
+  }
+}</pre>
+
+            <h3>Error Responses</h3>
+            <pre>
+// Validation Error
+{
+  "error": "Validation failed",
+  "details": [
+    { "field": "email", "message": "Invalid email format" }
+  ]
+}
+
+// Authentication Error
+{
+  "error": "No token provided"
+}
+
+// Authorization Error
+{
+  "error": "Account not verified",
+  "message": "Your account is pending admin verification",
+  "verificationStatus": "PENDING"
+}</pre>
+        </section>
+
+        <div class="footer">
+            <p><strong>Smart Traceability System API v1.0.0</strong></p>
+            <p>For support, see QUICKSTART.txt or TESTING_GUIDE.txt</p>
+            <p style="margin-top: 10px;">Built with ❤️ for transparent supply chains</p>
+        </div>
+    </div>
+</body>
+</html>

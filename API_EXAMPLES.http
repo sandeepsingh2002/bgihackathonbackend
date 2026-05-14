@@ -1,0 +1,423 @@
+### Smart Traceability System - API Examples
+### Use with REST Client extension in VS Code
+
+@baseUrl = http://localhost:4000/api/v1
+@accessToken = your-access-token-here
+@refreshToken = your-refresh-token-here
+
+#############################
+# HEALTH CHECK
+#############################
+
+### Health Check
+GET http://localhost:4000/health
+
+#############################
+# ADMIN
+#############################
+
+### Admin Login
+POST {{baseUrl}}/admin/login
+Content-Type: application/json
+
+{
+  "email": "admin@traceability.com",
+  "password": "Admin@123456"
+}
+
+### Get Admin Dashboard
+GET {{baseUrl}}/admin/dashboard
+Authorization: Bearer {{accessToken}}
+
+### List Pending Producers
+GET {{baseUrl}}/admin/producers?verificationStatus=PENDING&page=1&limit=10
+Authorization: Bearer {{accessToken}}
+
+### Verify Producer
+PATCH {{baseUrl}}/admin/producers/producer-uuid-here/verify
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "action": "VERIFIED",
+  "reason": "All documents verified successfully"
+}
+
+#############################
+# PRODUCER
+#############################
+
+### Register Producer
+POST {{baseUrl}}/producers/register
+Content-Type: application/json
+
+{
+  "email": "farmer@example.com",
+  "password": "SecurePass123!"
+}
+
+### Login Producer
+POST {{baseUrl}}/producers/login
+Content-Type: application/json
+
+{
+  "email": "farmer@example.com",
+  "password": "SecurePass123!"
+}
+
+### Create Producer Profile
+POST {{baseUrl}}/producers/me/profile
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "businessName": "Green Valley Farms",
+  "producerType": "FARM",
+  "registrationNo": "FARM-2024-001",
+  "gstNumber": "27XXXXX1234X1Z5",
+  "addressLine1": "Survey No 123, Village Road",
+  "city": "Nashik",
+  "state": "Maharashtra",
+  "pincode": "422001",
+  "contactPersonName": "Ramesh Kumar",
+  "contactPhone": "+91-9876543210",
+  "totalAcres": 25.5,
+  "primaryCrops": ["Grapes", "Pomegranate"],
+  "certifications": ["Organic India", "APEDA"]
+}
+
+### Add Raw Material
+POST {{baseUrl}}/producers/me/raw-materials
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Organic Grapes",
+  "description": "Fresh table grapes from organic farm",
+  "unit": "kg",
+  "quantity": 500,
+  "harvestDate": "2024-01-15T06:00:00Z",
+  "batchCode": "GRP-2024-001",
+  "originLocation": "Field A, Green Valley Farms"
+}
+
+### List Raw Materials
+GET {{baseUrl}}/producers/me/raw-materials
+Authorization: Bearer {{accessToken}}
+
+#############################
+# MANUFACTURER
+#############################
+
+### Register Manufacturer
+POST {{baseUrl}}/manufacturers/register
+Content-Type: application/json
+
+{
+  "email": "manufacturer@example.com",
+  "password": "SecurePass123!"
+}
+
+### Create Manufacturer Profile
+POST {{baseUrl}}/manufacturers/me/profile
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "businessName": "Organic Foods Processing Pvt Ltd",
+  "manufacturerType": "FOOD_PROCESSING",
+  "registrationNo": "MFG-2024-001",
+  "gstNumber": "27XXXXX5678Y1Z5",
+  "fssaiLicenseNo": "12345678901234",
+  "addressLine1": "Plot 45, Industrial Area",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "pincode": "411001",
+  "contactPersonName": "Suresh Patil",
+  "contactPhone": "+91-9876543211",
+  "productCategories": ["Organic Foods", "Processed Fruits"],
+  "certifications": ["ISO 22000", "HACCP", "FSSAI"],
+  "annualCapacity": "1000 MT/year"
+}
+
+### Create Product
+POST {{baseUrl}}/manufacturers/me/products
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Organic Grape Juice",
+  "description": "100% pure organic grape juice",
+  "category": "Beverages",
+  "subCategory": "Fruit Juice",
+  "brand": "PureNature",
+  "batchNumber": "BATCH-2024-001",
+  "unit": "litre",
+  "manufacturingDate": "2024-01-20T10:00:00Z",
+  "expiryDate": "2024-07-20T10:00:00Z",
+  "weight": 1000,
+  "dimensions": "8x8x25 cm",
+  "packagingType": "Glass Bottle",
+  "fssaiApprovalNo": "12345678901234",
+  "countryOfOrigin": "India",
+  "hsnCode": "2009"
+}
+
+### List Products
+GET {{baseUrl}}/manufacturers/me/products?page=1&limit=10
+Authorization: Bearer {{accessToken}}
+
+### Get Product Timeline
+GET {{baseUrl}}/manufacturers/me/products/product-uuid-here/timeline
+Authorization: Bearer {{accessToken}}
+
+### Download QR Code
+GET {{baseUrl}}/manufacturers/me/products/product-uuid-here/qr
+Authorization: Bearer {{accessToken}}
+
+### Change Product Status
+PATCH {{baseUrl}}/manufacturers/me/products/product-uuid-here/status
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "status": "ACTIVE"
+}
+
+#############################
+# DISTRIBUTOR
+#############################
+
+### Register Distributor
+POST {{baseUrl}}/distributors/register
+Content-Type: application/json
+
+{
+  "email": "distributor@example.com",
+  "password": "SecurePass123!"
+}
+
+### Create Distributor Profile
+POST {{baseUrl}}/distributors/me/profile
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "businessName": "Nationwide Logistics Pvt Ltd",
+  "distributorType": "NATIONAL",
+  "registrationNo": "DIST-2024-001",
+  "gstNumber": "27XXXXX9012Z1Z5",
+  "addressLine1": "Warehouse Complex, Mumbai-Pune Highway",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "pincode": "400001",
+  "contactPersonName": "Rajesh Sharma",
+  "contactPhone": "+91-9876543212",
+  "fleetSize": 50,
+  "coldChainCapable": true,
+  "coverageStates": ["Maharashtra", "Gujarat", "Karnataka"]
+}
+
+### Add Warehouse
+POST {{baseUrl}}/distributors/me/warehouses
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Central Cold Storage",
+  "addressLine1": "Plot 123, Logistics Park",
+  "city": "Pune",
+  "state": "Maharashtra",
+  "pincode": "411045",
+  "capacityMT": 500,
+  "isColdStorage": true,
+  "minTempCelsius": 2,
+  "maxTempCelsius": 8
+}
+
+### Log Storage Condition
+POST {{baseUrl}}/distributors/me/warehouses/warehouse-uuid/conditions
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "productId": "product-uuid-here",
+  "temperatureCelsius": 5.5,
+  "humidityPercent": 65,
+  "notes": "Regular monitoring"
+}
+
+#############################
+# RETAILER
+#############################
+
+### Register Retailer
+POST {{baseUrl}}/retailers/register
+Content-Type: application/json
+
+{
+  "email": "retailer@example.com",
+  "password": "SecurePass123!"
+}
+
+### Create Retailer Profile
+POST {{baseUrl}}/retailers/me/profile
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "businessName": "Fresh Mart Supermarkets",
+  "retailerType": "SUPERMARKET",
+  "registrationNo": "RET-2024-001",
+  "gstNumber": "27XXXXX3456W1Z5",
+  "fssaiLicenseNo": "98765432109876",
+  "addressLine1": "123 Main Street",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "pincode": "400001",
+  "contactPersonName": "Amit Desai",
+  "contactPhone": "+91-9876543213",
+  "totalOutlets": 25
+}
+
+### Add Retail Store
+POST {{baseUrl}}/retailers/me/stores
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "storeName": "Fresh Mart - Andheri",
+  "addressLine1": "Shop 5-6, Mall Road",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "pincode": "400058"
+}
+
+#############################
+# CONSUMER
+#############################
+
+### Register Consumer
+POST {{baseUrl}}/consumers/register
+Content-Type: application/json
+
+{
+  "email": "consumer@example.com",
+  "password": "SecurePass123!"
+}
+
+### Login Consumer
+POST {{baseUrl}}/consumers/login
+Content-Type: application/json
+
+{
+  "email": "consumer@example.com",
+  "password": "SecurePass123!"
+}
+
+### Create Consumer Profile
+POST {{baseUrl}}/consumers/me/profile
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "fullName": "Priya Sharma",
+  "phone": "+91-9876543214",
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "pincode": "400001"
+}
+
+### Get Scan History
+GET {{baseUrl}}/consumers/me/scans?page=1&limit=20
+Authorization: Bearer {{accessToken}}
+
+#############################
+# BATCH EVENTS
+#############################
+
+### Record Batch Event (Manufacturer)
+POST {{baseUrl}}/events
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "productId": "product-uuid-here",
+  "eventType": "PACKAGED",
+  "eventTime": "2024-01-20T14:00:00Z",
+  "locationText": "Manufacturing Unit, Pune",
+  "geoLat": 18.5204,
+  "geoLng": 73.8567,
+  "notes": "Quality checked and packaged",
+  "attachments": []
+}
+
+### Record Warehouse Receipt (Distributor)
+POST {{baseUrl}}/events
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "productId": "product-uuid-here",
+  "eventType": "RECEIVED_AT_WAREHOUSE",
+  "eventTime": "2024-01-22T10:00:00Z",
+  "warehouseId": "warehouse-uuid-here",
+  "notes": "Received in good condition"
+}
+
+### Get Product Timeline
+GET {{baseUrl}}/events/product/product-uuid-here
+Authorization: Bearer {{accessToken}}
+
+#############################
+# PRODUCT SCAN (PUBLIC)
+#############################
+
+### Scan Product (Public - No Auth Required)
+GET {{baseUrl}}/scan/TRK-2024-AB12CD34
+
+### Scan Product (Authenticated Consumer)
+GET {{baseUrl}}/scan/TRK-2024-AB12CD34
+Authorization: Bearer {{accessToken}}
+
+### Log Scan Event
+POST {{baseUrl}}/scan/TRK-2024-AB12CD34/log
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "geoLat": 19.0760,
+  "geoLng": 72.8777,
+  "deviceInfo": "iPhone 14, iOS 17"
+}
+
+#############################
+# TOKEN MANAGEMENT
+#############################
+
+### Refresh Token
+POST {{baseUrl}}/producers/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Logout
+POST {{baseUrl}}/producers/logout
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### Change Password
+PATCH {{baseUrl}}/producers/me/password
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "OldPass123!",
+  "newPassword": "NewSecurePass456!"
+}

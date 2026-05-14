@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+uploads/
+qr-codes/
+coverage/
+*.test.ts.snap
+.jest-cache/

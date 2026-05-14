@@ -1,0 +1,95 @@
+SMART TRACEABILITY SYSTEM - SETUP INSTRUCTIONS
+==============================================
+
+PREREQUISITES
+-------------
+- Node.js 18+ installed
+- PostgreSQL 14+ installed and running
+- npm or yarn package manager
+
+SETUP STEPS
+-----------
+
+1. Install Dependencies
+   npm install
+
+2. Configure Environment
+   - Edit .env file with your database credentials
+   - Update JWT secrets for production
+
+3. Setup Database
+   npm run prisma:generate
+   npm run prisma:migrate
+
+4. Seed Admin User
+   npm run seed:admin
+
+   Default Admin Credentials:
+   Email: admin@traceability.com
+   Password: Admin@123456
+
+   IMPORTANT: Change password after first login!
+
+5. Start Development Server
+   npm run dev
+
+   Server will start at: http://localhost:4000
+   API Base URL: http://localhost:4000/api/v1
+
+6. Access Prisma Studio (Optional)
+   npm run prisma:studio
+
+AVAILABLE ENDPOINTS
+-------------------
+
+Entity Management:
+- /api/v1/producers
+- /api/v1/manufacturers
+- /api/v1/distributors
+- /api/v1/retailers
+- /api/v1/consumers
+- /api/v1/admin
+
+Supply Chain:
+- /api/v1/events (batch events)
+- /api/v1/scan/:uniqueProductId (public scan)
+
+Health Check:
+- /health
+
+PRODUCTION DEPLOYMENT
+--------------------
+
+1. Build Application
+   npm run build
+
+2. Start Production Server
+   npm start
+
+3. Environment Variables
+   - Set NODE_ENV=production
+   - Update all secrets
+   - Configure proper DATABASE_URL
+   - Set CORS_ORIGIN to your frontend domain
+
+TROUBLESHOOTING
+---------------
+
+Database Connection Issues:
+- Verify PostgreSQL is running
+- Check DATABASE_URL in .env
+- Ensure database exists
+
+Port Already in Use:
+- Change PORT in .env file
+- Kill process using port 4000
+
+Module Not Found:
+- Run: npm install
+- Run: npm run prisma:generate
+
+TypeScript Errors:
+- Run: npm run build
+- Check tsconfig.json
+
+For more help, check the API design document.
